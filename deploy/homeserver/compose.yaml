@@ -29,7 +29,9 @@ services:
         - CMD
         - node
         - -e
-        - "fetch('http://127.0.0.1:8788/healthz',{headers:{host:'archives-mcp.fiorfelix.com'}}).then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+        # http.get, not fetch: fetch drops a custom Host header, and the server answers only for
+        # its public name.
+        - "require('http').get({host:'127.0.0.1',port:8788,path:'/healthz',headers:{host:'archives-mcp.fiorfelix.com'}},r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"
       interval: 30s
       timeout: 5s
       retries: 3
