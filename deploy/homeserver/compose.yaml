@@ -1,0 +1,65 @@
+# Self-hosted MCP server behind a Cloudflare Tunnel. See README.md in this folder.
+# No port is published on the host: the connector is reachable only by the tunnel container on
+# the private "internal" network, and the tunnel connects out to Cloudflare.
+name: archive-navigator
+
+services:
+  navigator:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    image: archive-navigator:local
+    restart: unless-stopped
+    environment:
+      PUBLIC_HOST: archives-mcp.fiorfelix.com
+      RATE_LIMIT_GLOBAL_PER_MINUTE: '600'
+      RATE_LIMIT_CLIENT_PER_MINUTE: '120'
+      # Cloudflare sets this header to the visitor's address (the tunnel passes it through).
+      CLIENT_IP_HEADER: cf-connecting-ip
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 200
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8788/healthz',{headers:{host:'archives-mcp.fiorfelix.com'}}).then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: '3' }
+    networks: [internal]
+
+  tunnel:
+    image: cloudflare/cloudflared:2026.11.2
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    # TUNNEL_TOKEN=... lives in tunnel.env next to this file (mode 600, never committed).
+    env_file: [tunnel.env]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 100
+    depends_on:
+      navigator: { condition: service_healthy }
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: '3' }
+    networks: [internal, outbound]
+
+networks:
+  # The connector's only network: it can talk to the tunnel container and nothing else.
+  internal:
+    internal: true
+  # The tunnel's way out to Cloudflare.
+  outbound: {}

@@ -14,3 +14,5 @@ data/manual/*.csv
 # locally, never published
 notes/
 research/
+# Cloudflare Tunnel token for the self-hosted server: never committed
+deploy/homeserver/tunnel.env
