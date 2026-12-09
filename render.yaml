@@ -1,4 +1,8 @@
-# Render Blueprint for the public MCP server.
+# Render Blueprint for the MCP server: a spare way to host it. Since 2026-12-09 the public
+# address archives-mcp.fiorfelix.com is served from a self-hosted machine (deploy/homeserver/), so
+# no custom domain is set here. To serve the public address from Render again, add
+#   domains: [archives-mcp.fiorfelix.com]
+# to the service, wait for Render to verify it, then point the DNS record back to Render.
 # Reference: https://render.com/docs/blueprint-spec
 #
 # Node version: Render reads .nvmrc (26) from the repository root.
@@ -9,8 +13,7 @@ services:
   - type: web
     name: italian-archive-navigator-v3
     runtime: node
-    # Free while testing (sleeps after 15 minutes idle, about a minute to wake).
-    # Switch to 0.5c-512mb (Starter, $7/month) before submitting to the directory.
+    # Free plan (sleeps after 15 minutes idle, about a minute to wake).
     plan: free
     buildCommand: npm ci && npm run build && npm run refresh-data
     startCommand: node dist/index.js
@@ -26,8 +29,6 @@ services:
         - package.json
         - package-lock.json
         - tsconfig.json
-    domains:
-      - archives-mcp.fiorfelix.com
     envVars:
       # Turns on public mode: MCP requests are accepted only for this host name (and the
       # service's own onrender.com name), with rate limits. Without it the server would
