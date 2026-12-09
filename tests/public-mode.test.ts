@@ -80,7 +80,7 @@ describe('publicConfig (PUBLIC_HOST and rate-limit settings)', () => {
 });
 
 describe('rateLimit (fixed one-minute windows)', () => {
-  function run(limiter: ReturnType<typeof rateLimit>, ip: string, header?: string) {
+  function run(limiter: ReturnType<typeof rateLimit>, ip: string, header?: string, body?: unknown) {
     let status = 200;
     let headers: Record<string, string> = {};
     const res = {
@@ -97,7 +97,11 @@ describe('rateLimit (fixed one-minute windows)', () => {
       },
     };
     let passed = false;
-    const req = { ip, get: (h: string) => (h === 'cf-connecting-ip' ? header : undefined) };
+    const req = {
+      ip,
+      body,
+      get: (h: string) => (h === 'cf-connecting-ip' ? header : undefined),
+    };
     limiter(req as never, res as never, () => {
       passed = true;
     });
@@ -138,6 +142,19 @@ describe('rateLimit (fixed one-minute windows)', () => {
     expect(run(limiter, 'direct').passed).toBe(true);
     vi.restoreAllMocks();
   });
+
+  it('counts each call in a JSON-RPC batch, refusing a batch larger than what is left', () => {
+    vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+    const t = 1_800_000_000_000;
+    const limiter = rateLimit({ globalPerMinute: 100, clientPerMinute: 5, now: () => t });
+    const batch = (n: number) => Array.from({ length: n }, (_, i) => ({ jsonrpc: '2.0', id: i }));
+    expect(run(limiter, 'a', undefined, batch(3)).passed).toBe(true); // 3 of 5 used
+    expect(run(limiter, 'a', undefined, batch(3))).toMatchObject({ passed: false, status: 429 });
+    expect(run(limiter, 'a', undefined, batch(2)).passed).toBe(true); // exactly 5
+    expect(run(limiter, 'a', undefined, { jsonrpc: '2.0', id: 9 }).passed).toBe(false);
+    expect(run(limiter, 'b', undefined, []).passed).toBe(true); // empty batch still costs 1
+    vi.restoreAllMocks();
+  });
 });
 
 describe('server in public mode', () => {
@@ -175,6 +192,7 @@ describe('server in public mode', () => {
     const r = await send(running.port, { method: 'GET', path: '/healthz', host: PUBLIC });
     expect(r).toMatchObject({ status: 200, text: 'ok' });
     expect(r.headers['strict-transport-security']).toBe('max-age=31536000');
+    expect(r.headers['x-powered-by']).toBeUndefined();
     const other = await send(running.port, { method: 'GET', path: '/healthz', host: 'x.test' });
     expect(other.status).toBe(403);
   });

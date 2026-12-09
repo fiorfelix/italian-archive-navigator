@@ -18,6 +18,9 @@ const WINDOW_MS = 60_000;
  * the global limit are refused before their address is recorded, so the table can hold at
  * most `globalPerMinute` entries.
  *
+ * A JSON-RPC batch (an array body) counts as one request per call in it, so batching can't
+ * multiply the allowance; a batch larger than what is left of either limit is refused whole.
+ *
  * Requests that reach this server through Claude come from Anthropic's addresses, so the
  * per-address limit can't tell individual Claude users apart; it mainly stops direct abuse.
  */
@@ -50,13 +53,15 @@ export function rateLimit(options: RateLimitOptions): express.RequestHandler {
         });
     };
 
-    if (total >= options.globalPerMinute) return refuse('global');
+    const body: unknown = req.body;
+    const cost = Array.isArray(body) ? Math.max(1, body.length) : 1;
+    if (total + cost > options.globalPerMinute) return refuse('global');
     const fromHeader = options.clientIpHeader ? req.get(options.clientIpHeader)?.trim() : '';
     const client = fromHeader || req.ip || 'unknown';
     const count = perClient.get(client) ?? 0;
-    if (count >= options.clientPerMinute) return refuse('client');
-    total += 1;
-    perClient.set(client, count + 1);
+    if (count + cost > options.clientPerMinute) return refuse('client');
+    total += cost;
+    perClient.set(client, count + cost);
     next();
   };
 }

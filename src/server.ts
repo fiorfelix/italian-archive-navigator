@@ -105,6 +105,8 @@ export async function startServer(
   const app = createMcpExpressApp(
     pub ? { host: bindHost, allowedHosts: pub.allowedHosts } : { host: bindHost },
   );
+  // Don't advertise the framework (X-Powered-By: Express).
+  app.disable('x-powered-by');
   if (pub) {
     // Public mode is HTTPS only (the host terminates TLS): tell browsers to stay on HTTPS.
     app.use((_req, res, next) => {
