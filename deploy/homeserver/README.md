@@ -23,11 +23,22 @@ docker compose ps                  # navigator should become "healthy"
 
 ## Update (code and data)
 
+`update.sh` pulls `main`; when there are new commits it rebuilds and restarts. On Sundays (or with
+`--force`) it rebuilds from scratch, which downloads fresh official data, and recreates both
+containers, which also clears their logs, so logs are kept at most about a week. If a build
+fails, the running containers stay as they are.
+
+Run it daily with a systemd user timer:
+
 ```sh
-git pull --ff-only && docker compose build --pull && docker compose up -d
+mkdir -p ~/.config/systemd/user
+cp archive-navigator-update.service archive-navigator-update.timer ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now archive-navigator-update.timer
+sudo loginctl enable-linger "$USER"     # once: keeps user timers running while logged out
 ```
 
-If a data source is down, the build fails and the running containers stay as they are.
+Check: `systemctl --user list-timers` and `journalctl --user -u archive-navigator-update`.
 
 ## Tunnel settings (Cloudflare dashboard, Zero Trust, Networks, Tunnels)
 

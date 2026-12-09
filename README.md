@@ -128,7 +128,8 @@ to public mode, for running behind a hosting service that provides HTTPS:
 | `RATE_LIMIT_CLIENT_PER_MINUTE` | Requests per minute from one address (default 120)         |
 
 The server then listens on all interfaces, answers `GET /healthz` with `ok`, and refuses
-requests over the limits with HTTP 429. `render.yaml` deploys it on Render.
+requests over the limits with HTTP 429. `deploy/homeserver/` runs it in Docker behind a Cloudflare
+Tunnel (the current setup); `render.yaml` deploys it on Render.
 `npm run usage-summary -- <log file>` prints calls per tool, error codes and response times
 from saved logs.
 

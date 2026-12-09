@@ -3,12 +3,12 @@ title: "Privacy · Italian Archive Navigator"
 description: "Informativa sulla privacy del connettore Italian Archive Navigator per Claude: nessun account, contenuti delle richieste non conservati, log senza indirizzi."
 url: https://archives.fiorfelix.com/it/privacy
 language: it
-updated: 2026-11-24
+updated: 2026-12-09
 ---
 
 # Informativa sulla privacy
 
-Ultimo aggiornamento: 24 novembre 2026
+Ultimo aggiornamento: 9 dicembre 2026
 
 Questa è una traduzione della [versione inglese](https://archives.fiorfelix.com/privacy). In caso di differenze fa fede la versione inglese.
 
@@ -35,11 +35,11 @@ Quando usi il connettore, Claude invia al server i dati che servono a uno strume
 Per ogni richiesta il server registra solo: il nome dello strumento, il tempo impiegato, l'esito e un codice d'errore in caso di problemi. I log non contengono mai il contenuto di una richiesta o di una risposta, né indirizzi di rete.
 
 - **Indirizzi di rete:** il server vede l'indirizzo di rete di ogni richiesta solo per applicare i limiti di frequenza, lo tiene in memoria al massimo per un minuto e non lo scrive mai.
-- **Conservazione:** i log sono conservati al massimo 30 giorni. L'attuale fornitore di hosting li conserva per 7 giorni.
+- **Conservazione:** i log sono conservati al massimo 30 giorni. Attualmente vengono cancellati ogni settimana.
 
 ## Chi altro gestisce il traffico
 
-- **Hosting:** il server funziona su Render (render.com), la cui rete usa Cloudflare. Trasportano le richieste fino al server e possono conservare propri dati tecnici secondo le proprie politiche ([informativa di Render](https://render.com/privacy)). Usiamo tali dati solo per diagnosticare problemi.
+- **Hosting:** il server funziona su una macchina gestita da questo progetto. Le richieste vi arrivano solo attraverso Cloudflare (un Cloudflare Tunnel; nessuna porta è aperta verso internet), quindi Cloudflare le trasporta e applica le stesse regole di sicurezza delle pagine informative. Cloudflare può conservare propri dati tecnici secondo l'[informativa di Cloudflare](https://www.cloudflare.com/privacypolicy/). Usiamo tali dati solo per diagnosticare problemi.
 - **Dominio e pagine informative:** il DNS del dominio e queste pagine sono serviti da Cloudflare, che applica regole di sicurezza (come i limiti di frequenza) alle richieste in arrivo e tratta gli indirizzi IP a tale scopo secondo l'[informativa di Cloudflare](https://www.cloudflare.com/privacypolicy/).
 - **Claude:** le tue conversazioni con Claude, comprese le ricerche che gli chiedi, sono gestite da Anthropic secondo l'[informativa di Anthropic](https://www.anthropic.com/legal/privacy). Questo servizio riceve solo le chiamate agli strumenti che Claude gli invia.
 

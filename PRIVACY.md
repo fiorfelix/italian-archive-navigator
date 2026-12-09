@@ -1,6 +1,6 @@
 # Privacy policy
 
-Italian Archive Navigator · Last updated: 24 November 2026
+Italian Archive Navigator · Last updated: 9 December 2026
 
 This policy covers the Italian Archive Navigator MCP server at
 `https://archives-mcp.fiorfelix.com/mcp`, the Claude plugin that connects to it, and the
@@ -35,14 +35,16 @@ never contain network addresses.
 
 - **Network addresses:** the server sees the network address of each request only to apply rate
   limits, keeps it in memory for at most one minute, and never writes it down.
-- **Retention:** logs are kept for at most 30 days. The current host keeps them for 7 days.
+- **Retention:** logs are kept for at most 30 days. They are currently cleared every week.
 
 ## Who else handles the traffic
 
-- **Hosting:** the server runs on Render (render.com), whose network uses Cloudflare. They carry
-  the requests to the server and may keep their own technical records under their own policies
-  ([Render privacy policy](https://render.com/privacy)). We use such records only to diagnose
-  problems.
+- **Hosting:** the server runs on a machine operated by this project. Requests reach it only
+  through Cloudflare (a Cloudflare Tunnel; no port is open to the internet), so Cloudflare carries
+  them and applies the same security rules as for the information pages. Cloudflare may keep its
+  own technical records under the
+  [Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/). We use such records only
+  to diagnose problems.
 - **Domain and information pages:** the domain's DNS and the information pages are served by
   Cloudflare, which applies security rules (such as rate limits) to incoming requests and
   processes IP addresses for that purpose under the

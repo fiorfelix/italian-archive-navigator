@@ -3,12 +3,12 @@ title: "Privacy · Italian Archive Navigator"
 description: "Privacy policy of the Italian Archive Navigator connector for Claude: no accounts, request contents not stored, logs without addresses."
 url: https://archives.fiorfelix.com/privacy
 language: en
-updated: 2026-11-24
+updated: 2026-12-09
 ---
 
 # Privacy policy
 
-Last updated: 24 November 2026
+Last updated: 9 December 2026
 
 This policy covers the Italian Archive Navigator MCP server at `https://archives-mcp.fiorfelix.com/mcp`, the Claude plugin that connects to it, and these information pages. The service is run by fiorfelix.
 
@@ -33,11 +33,11 @@ When you use the connector, Claude sends the server the details a tool needs: pl
 For each request the server logs only: the tool name, how long it took, whether it succeeded, and an error code if it failed. Logs never contain the content of a request or an answer, and never contain network addresses.
 
 - **Network addresses:** the server sees the network address of each request only to apply rate limits, keeps it in memory for at most one minute, and never writes it down.
-- **Retention:** logs are kept for at most 30 days. The current host keeps them for 7 days.
+- **Retention:** logs are kept for at most 30 days. They are currently cleared every week.
 
 ## Who else handles the traffic
 
-- **Hosting:** the server runs on Render (render.com), whose network uses Cloudflare. They carry the requests to the server and may keep their own technical records under their own policies ([Render privacy policy](https://render.com/privacy)). We use such records only to diagnose problems.
+- **Hosting:** the server runs on a machine operated by this project. Requests reach it only through Cloudflare (a Cloudflare Tunnel; no port is open to the internet), so Cloudflare carries them and applies the same security rules as for these pages. Cloudflare may keep its own technical records under the [Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/). We use such records only to diagnose problems.
 - **Domain and information pages:** the domain's DNS and these pages are served by Cloudflare, which applies security rules (such as rate limits) to incoming requests and processes IP addresses for that purpose under the [Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/).
 - **Claude:** your conversations with Claude, including what you ask it to look up, are handled by Anthropic under [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy). This service receives only the tool calls Claude makes to it.
 

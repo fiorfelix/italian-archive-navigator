@@ -1,0 +1,11 @@
+# systemd user service: copy to ~/.config/systemd/user/ (see README.md).
+[Unit]
+Description=Update the Italian Archive Navigator server (code and official data)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/apps/italian-archive-navigator/deploy/homeserver
+ExecStart=/bin/sh %h/apps/italian-archive-navigator/deploy/homeserver/update.sh
+TimeoutStartSec=1h
