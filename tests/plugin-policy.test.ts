@@ -76,10 +76,12 @@ describe('plugin folder passes the directory text policy', () => {
     expect(all).toEqual([]);
   });
 
-  it('contains only text, JSON, Markdown and image files', () => {
+  it('contains only Markdown, JSON and the licence (no images, fonts or SVG)', () => {
+    // The directory refuses images and fonts the plugin doesn't use (it can't check them),
+    // and SVG counts as text that can carry addresses. The listing icon is set in the portal.
     const bad = files(ROOT)
       .map((p) => relative(ROOT, p))
-      .filter((p) => !/(^LICENSE$|\.(md|json|svg|png|jpe?g|gif|webp)$)/.test(p));
+      .filter((p) => !/(^LICENSE$|\.(md|json)$)/.test(p));
     expect(bad).toEqual([]);
   });
 
