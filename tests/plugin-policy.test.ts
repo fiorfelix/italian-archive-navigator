@@ -110,6 +110,19 @@ describe('plugin folder passes the directory text policy', () => {
     expect(all).toEqual([]);
   });
 
+  it('has no code blocks (once live, any text change in a plugin with code blocks is refused)', () => {
+    // Fenced (``` or ~~~) and indented (4 spaces after a blank line, outside lists) blocks.
+    const bad: string[] = [];
+    for (const p of files(ROOT).filter((f) => f.endsWith('.md'))) {
+      const lines = readFileSync(p, 'utf8').split('\n');
+      lines.forEach((line, i) => {
+        const indented = /^( {4}|\t)\S/.test(line) && (lines[i - 1] ?? '').trim() === '';
+        if (/^\s*(```|~~~)/.test(line) || indented) bad.push(`${relative(ROOT, p)}:${i + 1}`);
+      });
+    }
+    expect(bad).toEqual([]);
+  });
+
   it('contains only Markdown, JSON and the licence (no images, fonts or SVG)', () => {
     // The directory refuses images and fonts the plugin doesn't use (it can't check them),
     // and SVG counts as text that can carry addresses. The listing icon is set in the portal.

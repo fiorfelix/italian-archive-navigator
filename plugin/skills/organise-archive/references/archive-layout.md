@@ -2,29 +2,27 @@
 
 ## Example (invented family and places)
 
-```
-rossi-family/
-  overview.markdown
-  sources.csv
-  acts.csv
-  people.yaml
-  registers/
-    montefiore/nati/montefiore_1880_nati_img045.jpg
-    montefiore/matrimoni/montefiore_1905_matrimoni_img012.jpg
-  indexes/
-    montefiore/montefiore_1880_nati_index_img098.jpg
-    montefiore/montefiore_1880_nati_index_img098.txt
-  acts/
-    montefiore/montefiore_1880_nati_act45_img046_body.jpg
-    montefiore/montefiore_1880_nati_act45_img046_margin.jpg
-    montefiore/montefiore_1880_nati_act45.txt
-  letters/
-    sent/2026-11-20_comune-montefiore_copia-integrale.txt
-    replies/2026-12-05_comune-montefiore_reply.pdf
-  outputs/
-    rossi-tree.html
-    bios/rossi-giuseppe-1880.markdown
-```
+- `rossi-family/`
+  - `overview.markdown`
+  - `sources.csv`
+  - `acts.csv`
+  - `people.yaml`
+  - `registers/`
+    - `montefiore/nati/montefiore_1880_nati_img045.jpg`
+    - `montefiore/matrimoni/montefiore_1905_matrimoni_img012.jpg`
+  - `indexes/`
+    - `montefiore/montefiore_1880_nati_index_img098.jpg`
+    - `montefiore/montefiore_1880_nati_index_img098.txt`
+  - `acts/`
+    - `montefiore/montefiore_1880_nati_act45_img046_body.jpg`
+    - `montefiore/montefiore_1880_nati_act45_img046_margin.jpg`
+    - `montefiore/montefiore_1880_nati_act45.txt`
+  - `letters/`
+    - `sent/2026-11-20_comune-montefiore_copia-integrale.txt`
+    - `replies/2026-12-05_comune-montefiore_reply.pdf`
+  - `outputs/`
+    - `rossi-tree.html`
+    - `bios/rossi-giuseppe-1880.markdown`
 
 ## sources.csv columns
 
@@ -61,23 +59,11 @@ rossi-family/
 
 ## overview.markdown (archive) template
 
-```markdown
-# <Family or project name>
+Write it as a Markdown file with these parts, in order:
 
-Surnames researched: …
-Places: …
-Started: <date>
-
-## What's where
-
-(see the layout above)
-
-## Privacy
-
-This archive contains family information. Keep it private. People who may be alive are recorded
-but not included in anything shared.
-
-## Change log
-
-- <date>: <what was added>
-```
+1. A level-1 heading with the family or project name.
+2. Three lines: "Surnames researched:", "Places:" and "Started:" followed by the date.
+3. A level-2 heading "What's where", with a short description of the layout above.
+4. A level-2 heading "Privacy", with this text: This archive contains family information. Keep
+   it private. People who may be alive are recorded but not included in anything shared.
+5. A level-2 heading "Change log", with one bullet per addition: the date, then what was added.

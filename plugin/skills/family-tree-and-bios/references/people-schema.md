@@ -2,30 +2,42 @@
 
 One file per project. The tree page (`tree-design.md`) embeds the same fields as JSON data.
 
-```yaml
-title: Rossi family
-root: p1 # the person the tree starts from
-people:
-  - id: p1 # short, stable id
-    given: Giuseppe # given names as written
-    surname: Rossi # surname as written
-    sex: M # M, F or omit
-    living: false # true hides all details (born after 1940; or born <100 years ago, no death)
-    parents: [p2, p3] # ids; father first when known
-    spouses: [p4]
-    facts:
-      # type: birth, baptism, marriage, death, burial, occupation, residence, military,
-      # emigration or note
-      - type: birth
-        date: 1880-03-05 # yyyy-mm-dd, yyyy-mm, yyyy, "about 1855", "before 1876", "after 1890"
-        place: Montefiore
-        value: '' # for occupation, residence, note
-        evidence: VERIFIED # VERIFIED, INDEX, SECONDARY, INFERENCE, FAMILY_ACCOUNT
-        source: 'Comune di Montefiore, Nati 1880, atto n. 45' # citation (cite_source)
-        act_id: montefiore-1880-nati-45 # row in acts.csv, if any
-    bio: bios/rossi-giuseppe-1880.markdown
-    notes: 'Two Giuseppe Rossi born in 1880 in the same comune: check parents.'
-```
+Top level:
+
+| Field  | Meaning                                 | Example      |
+| ------ | --------------------------------------- | ------------ |
+| title  | name of the project                     | Rossi family |
+| root   | id of the person the tree starts from   | p1           |
+| people | a list of people, with the fields below |              |
+
+Each person:
+
+| Field   | Meaning                                                                                       | Example                                                            |
+| ------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| id      | short, stable id                                                                              | p1                                                                 |
+| given   | given names as written                                                                        | Giuseppe                                                           |
+| surname | surname as written                                                                            | Rossi                                                              |
+| sex     | M, F or left out                                                                              | M                                                                  |
+| living  | true hides all details (born after 1940; or born less than 100 years ago with no known death) | false                                                              |
+| parents | list of ids; father first when known                                                          | [p2, p3]                                                           |
+| spouses | list of ids                                                                                   | [p4]                                                               |
+| facts   | a list of facts, with the fields below                                                        |                                                                    |
+| bio     | the biography file, relative to outputs                                                       | bios/rossi-giuseppe-1880.markdown                                  |
+| notes   | free text                                                                                     | Two Giuseppe Rossi born in 1880 in the same comune: check parents. |
+
+Each fact:
+
+| Field    | Meaning                                                                                      | Example                                     |
+| -------- | -------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| type     | birth, baptism, marriage, death, burial, occupation, residence, military, emigration or note | birth                                       |
+| date     | yyyy-mm-dd, yyyy-mm, yyyy, "about 1855", "before 1876" or "after 1890"                       | 1880-03-05                                  |
+| place    | place as recorded                                                                            | Montefiore                                  |
+| value    | text for occupation, residence and note facts; empty otherwise                               |                                             |
+| evidence | VERIFIED, INDEX, SECONDARY, INFERENCE or FAMILY_ACCOUNT                                      | VERIFIED                                    |
+| source   | the citation (from `cite_source`)                                                            | Comune di Montefiore, Nati 1880, atto n. 45 |
+| act_id   | the row in acts.csv, if any                                                                  | montefiore-1880-nati-45                     |
+
+Write the file as standard YAML with these field names, one list entry per person and per fact.
 
 Rules:
 
