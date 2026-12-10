@@ -40,8 +40,8 @@ Call `which_records_exist` with the comune (or its ISTAT code), the year and the
 
 Call `find_archive_contact` with the comune and the office type (`stato_civile`,
 `archivio_di_stato`, `ufficio_documentale_militare` or `diocesi`). Give the name, address and
-PEC. If the result is a directory rather than an office, give the directory link and say that
-the specific office has to be looked up there.
+PEC. If the result is a directory rather than an office, name the directory and say that the
+specific office has to be looked up there.
 
 ## 4. Draft the request letter, if the user wants one
 
@@ -57,7 +57,7 @@ event, the act number and banns if known, and the requester's details.
 
 ## 5. Reading the records themselves
 
-When the user has register pages (downloaded, photographed or received), use the
+When the user has register pages (saved, photographed or received), use the
 `read-register-pages` skill, with the connector's `register_guide` (what to expect inside the
 register) and `match_surnames` (spelling-tolerant surname matching). To get pages, see
 `collect-register-pages`; to keep everything organised, `organise-archive`; for results, a tree
@@ -66,7 +66,8 @@ and biographies (`family-tree-and-bios`) or slides (`family-presentation`).
 ## 6. Cite what the user finds
 
 When the user reports a record they found or were sent, call `cite_source` with the archive,
-fonds or series, comune, year, record type, act number, link and access date, and how they saw
+fonds or series, comune, year, record type, act number, where the page is online and the access
+date, and how they saw
 it (`seen_as`). Give the citation and the evidence label.
 
 ## Ground rules

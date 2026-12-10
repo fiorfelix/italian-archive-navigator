@@ -3,7 +3,7 @@ title: "Italian Archive Navigator · Trovare gli atti di nascita, matrimonio e m
 description: "Scopri dove si trova oggi l'atto di nascita, matrimonio, morte o il foglio matricolare di un antenato, l'indirizzo e la PEC dell'ufficio e la lettera di richiesta. Un connettore gratuito per Claude."
 url: https://archives.fiorfelix.com/it/
 language: it
-updated: 2026-11-24
+updated: 2026-12-10
 ---
 
 # Scopri dove si trova l'atto di un antenato, e come richiederlo
@@ -37,7 +37,7 @@ La ricerca di luoghi, atti, uffici e lettere di richiesta funziona in qualsiasi 
 Per un progetto completo di storia familiare, la configurazione migliore è Claude su un computer (il tuo o uno remoto) con **Claude Code** o **Cowork**. Lì Claude può anche:
 
 - tenere pagine dei registri, trascrizioni e note in una cartella sul tuo computer;
-- scaricare automaticamente le pagine dai siti che lo consentono, con calma e una pagina alla volta (i siti con accesso o controlli anti-bot, come il Portale Antenati, restano manuali);
+- tenere un elenco delle pagine dei registri ancora da raccogliere, con il modo previsto da ciascuna fonte per ottenerle;
 - creare l'albero genealogico, le biografie e la presentazione come file.
 
 ## Cosa chiedere

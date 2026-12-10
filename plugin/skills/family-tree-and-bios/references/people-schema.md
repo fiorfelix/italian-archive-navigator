@@ -1,6 +1,6 @@
 # people.yaml schema
 
-One file per project. The tree template's JSON uses the same fields.
+One file per project. The tree page (`tree-design.md`) embeds the same fields as JSON data.
 
 ```yaml
 title: Rossi family
@@ -10,7 +10,7 @@ people:
     given: Giuseppe # given names as written
     surname: Rossi # surname as written
     sex: M # M, F or omit
-    living: false # true hides all details (born after 1940, or <100 years, no death)
+    living: false # true hides all details (born after 1940; or born <100 years ago, no death)
     parents: [p2, p3] # ids; father first when known
     spouses: [p4]
     facts:

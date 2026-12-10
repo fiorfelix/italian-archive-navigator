@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://archives.fiorfelix.com/</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-12-10</lastmod>
     </url>
     <url>
         <loc>https://archives.fiorfelix.com/guides</loc>
@@ -26,11 +26,11 @@
     </url>
     <url>
         <loc>https://archives.fiorfelix.com/privacy</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-10</lastmod>
     </url>
     <url>
         <loc>https://archives.fiorfelix.com/it/</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-12-10</lastmod>
     </url>
     <url>
         <loc>https://archives.fiorfelix.com/it/guide</loc>
@@ -54,6 +54,6 @@
     </url>
     <url>
         <loc>https://archives.fiorfelix.com/it/privacy</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-10</lastmod>
     </url>
 </urlset>

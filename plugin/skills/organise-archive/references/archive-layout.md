@@ -4,7 +4,7 @@
 
 ```
 rossi-family/
-  README.md
+  overview.md
   sources.csv
   acts.csv
   people.yaml
@@ -35,8 +35,8 @@ rossi-family/
 | `fonds_series` | e.g. `Stato civile italiano, Nati`                                          |
 | `comune`       | comune of the register                                                      |
 | `year`         | year or range                                                               |
-| `link`         | link to the source in its own viewer or catalogue, if any                   |
-| `obtained`     | `user_download`, `automated_download`, `photograph`, `office_copy`, `other` |
+| `location`     | where the source is in its own viewer or catalogue, if any                  |
+| `obtained`     | `user_saved`, `photograph`, `office_copy`, `other`                          |
 | `obtained_on`  | date (yyyy-mm-dd)                                                           |
 | `files`        | file names or folder                                                        |
 | `notes`        | anything else (missing pages, poor quality)                                 |
@@ -59,7 +59,7 @@ rossi-family/
 | `citation`                             | from the `cite_source` tool                                            |
 | `notes`                                | marginal notes, doubts, cross-references                               |
 
-## README.md (archive) template
+## overview.md (archive) template
 
 ```markdown
 # <Family or project name>

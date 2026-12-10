@@ -4,7 +4,7 @@ Use this layout (invented example):
 
 ```
 Act 45 · Births · Montefiore · 1880                         page: montefiore_1880_nati_img046
-Source: https://… (link to the page in its source)           evidence: VERIFIED
+Source: <where the page is in its source>                    evidence: VERIFIED
 
 Surname as written:  ROSSI                 (high)
 Given names:         Giuseppe Antonio      (high)
@@ -20,7 +20,7 @@ Key passage: "… è comparso Rossi Luigi … contadino … il quale mi ha dichi
 dieci … è nato un bambino di sesso maschile … al quale dà i nomi di Giuseppe Antonio …"
 
 Citation: Archivio di Stato di …, Stato civile italiano, Nati, Montefiore, 1880, atto di nascita
-n. 45, https://… (consultato il …).
+n. 45, <page in its source> (consultato il …).
 ```
 
 Rules:

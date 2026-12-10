@@ -3,7 +3,7 @@ title: "Italian Archive Navigator · Find Italian birth, marriage and death reco
 description: "Find where an Italian ancestor's birth, marriage, death or military record is kept today, the office's address and PEC, and a request letter in Italian. A free connector for Claude."
 url: https://archives.fiorfelix.com/
 language: en
-updated: 2026-11-24
+updated: 2026-12-10
 ---
 
 # Find where an Italian ancestor's record is kept, and ask for it
@@ -37,7 +37,7 @@ Finding places, records, offices and request letters works in any Claude app, on
 For a full family-history project, the best setup is Claude on a computer (your own or a remote one) with **Claude Code** or **Cowork**. There, Claude can also:
 
 - keep your register pages, transcriptions and notes in a folder on your computer;
-- download register pages automatically from sites that allow it, slowly and one page at a time (sites with a login or bot check, such as Portale Antenati, stay manual);
+- keep a checklist of the register pages still to collect, with each source's own route for getting them;
 - create the family tree, the biographies and the presentation as files.
 
 ## What to ask

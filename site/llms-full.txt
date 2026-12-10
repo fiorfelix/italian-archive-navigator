@@ -47,7 +47,7 @@ Finding places, records, offices and request letters works in any Claude app, on
 For a full family-history project, the best setup is Claude on a computer (your own or a remote one) with **Claude Code** or **Cowork**. There, Claude can also:
 
 - keep your register pages, transcriptions and notes in a folder on your computer;
-- download register pages automatically from sites that allow it, slowly and one page at a time (sites with a login or bot check, such as Portale Antenati, stay manual);
+- keep a checklist of the register pages still to collect, with each source's own route for getting them;
 - create the family tree, the biographies and the presentation as files.
 
 ## What to ask
@@ -341,7 +341,7 @@ Last updated: 24 November 2026
 
 # Privacy policy
 
-Last updated: 9 December 2026
+Last updated: 10 December 2026
 
 This policy covers the Italian Archive Navigator MCP server at `https://archives-mcp.fiorfelix.com/mcp`, the Claude plugin that connects to it, and these information pages. The service is run by fiorfelix.
 
@@ -379,7 +379,7 @@ For each request the server logs only: the tool name, how long it took, whether 
 The plugin's skills run inside your own Claude app and are text instructions only. What they work with stays with you:
 
 - Register pages, transcriptions, the list of people and other notes are kept in your own archive folder (Claude Code or Cowork) or in your chat, never sent to this project.
-- When you ask Claude Code or Cowork to download register pages, requests go only to the archive sites you choose, one page at a time, with a User-Agent naming the plugin and this site's contact page. No personal data is sent with them.
+- The plugin doesn't fetch anything from the web: you collect register pages yourself, with each source's own tools.
 - If you ask for a presentation in Google Slides and have your own Google Drive or Google Slides connector in Claude, the presentation and the images you chose are saved in your own Google Drive through that connector, under Google's terms. Nothing goes to Google otherwise.
 - The only service the plugin contacts on its own is the connector described above.
 
@@ -438,7 +438,7 @@ La ricerca di luoghi, atti, uffici e lettere di richiesta funziona in qualsiasi 
 Per un progetto completo di storia familiare, la configurazione migliore è Claude su un computer (il tuo o uno remoto) con **Claude Code** o **Cowork**. Lì Claude può anche:
 
 - tenere pagine dei registri, trascrizioni e note in una cartella sul tuo computer;
-- scaricare automaticamente le pagine dai siti che lo consentono, con calma e una pagina alla volta (i siti con accesso o controlli anti-bot, come il Portale Antenati, restano manuali);
+- tenere un elenco delle pagine dei registri ancora da raccogliere, con il modo previsto da ciascuna fonte per ottenerle;
 - creare l'albero genealogico, le biografie e la presentazione come file.
 
 ## Cosa chiedere
@@ -734,7 +734,7 @@ Ultimo aggiornamento: 24 novembre 2026
 
 # Informativa sulla privacy
 
-Ultimo aggiornamento: 9 dicembre 2026
+Ultimo aggiornamento: 10 dicembre 2026
 
 Questa è una traduzione della [versione inglese](https://archives.fiorfelix.com/privacy). In caso di differenze fa fede la versione inglese.
 
@@ -774,7 +774,7 @@ Per ogni richiesta il server registra solo: il nome dello strumento, il tempo im
 Le skill del plugin funzionano nella tua app di Claude e sono solo istruzioni di testo. Ciò su cui lavorano resta a te:
 
 - Pagine dei registri, trascrizioni, elenco delle persone e altre note restano nella tua cartella d'archivio (Claude Code o Cowork) o nella tua chat, e non vengono mai inviati a questo progetto.
-- Quando chiedi a Claude Code o Cowork di scaricare pagine dei registri, le richieste vanno solo ai siti d'archivio che scegli, una pagina alla volta, con uno User-Agent che indica il plugin e la pagina dei contatti di questo sito. Non contengono dati personali.
+- Il plugin non scarica nulla dal web: le pagine dei registri le raccogli tu, con gli strumenti di ciascuna fonte.
 - Se chiedi una presentazione in Google Slides e hai un tuo connettore Google Drive o Google Slides in Claude, la presentazione e le immagini scelte vengono salvate nel tuo Google Drive tramite quel connettore, secondo i termini di Google. Altrimenti nulla va a Google.
 - L'unico servizio che il plugin contatta da solo è il connettore descritto sopra.
 

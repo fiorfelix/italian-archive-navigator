@@ -1,6 +1,6 @@
 # Privacy policy
 
-Italian Archive Navigator · Last updated: 9 December 2026
+Italian Archive Navigator · Last updated: 10 December 2026
 
 This policy covers the Italian Archive Navigator MCP server at
 `https://archives-mcp.fiorfelix.com/mcp`, the Claude plugin that connects to it, and the
@@ -60,9 +60,8 @@ work with stays with you:
 
 - Register pages, transcriptions, the list of people and other notes are kept in your own archive
   folder (Claude Code or Cowork) or in your chat, never sent to this project.
-- When you ask Claude Code or Cowork to download register pages, requests go only to the archive
-  sites you choose, one page at a time, with a User-Agent naming the plugin and this site's
-  contact page. No personal data is sent with them.
+- The plugin doesn't fetch anything from the web: you collect register pages yourself, with each
+  source's own tools.
 - If you ask for a presentation in Google Slides and have your own Google Drive or Google Slides
   connector in Claude, the presentation and the images you chose are saved in your own Google
   Drive through that connector, under Google's terms. Nothing goes to Google otherwise.

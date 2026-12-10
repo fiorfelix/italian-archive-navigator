@@ -25,7 +25,7 @@ Coverage is deepest for Lazio, Umbria, Toscana and Marche.
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Italian records research    | Finds the place, the records and the office, and drafts the request letter                                                                                      |
 | Read register pages         | Reads pages you provide: index first, spelling-tolerant surname matching, careful transcription with confidence marks and a citation for each act               |
-| Collect register pages      | Explains how to get pages from each site the proper way (manual for Antenati, FamilySearch and archives), and downloads slowly from the few sites that allow it |
+| Collect register pages      | Explains how to get pages from each source the proper way, and keeps a checklist of the pages still missing                                                     |
 | Organise the archive        | Keeps pages, transcriptions, letters and results in one tidy folder on your computer, mirrored to your Google Drive if connected                                |
 | Family tree and biographies | A tree that opens offline and short biographies, every fact with its source and certainty; optional GEDCOM export                                               |
 | Family presentation         | A slide deck about a family line, in Google Slides if your Drive is connected                                                                                   |
@@ -36,14 +36,10 @@ or presentations.
 
 ## What it runs and sends
 
-- The plugin is text only: skills written in Markdown, with no scripts, hooks or local servers.
-  When you ask Claude Code or Cowork to download register pages, the `collect-register-pages`
-  skill has Claude do it only from sites with no login or bot check, whose robots.txt doesn't
-  exclude the pages and whose terms allow automated access or say nothing about it: one page at a
-  time, at least 5 seconds apart, with a User-Agent naming the plugin and a contact address,
-  stopping if a site refuses access or asks it to slow down repeatedly, and saving the pages and a
-  log in your own archive folder.
-- The connector entry in `.mcp.json` points to the Italian Archive Navigator MCP server. Claude
+- The plugin is text only: instructions written in Markdown. Nothing in it runs on your
+  computer, and it fetches nothing from the web. You collect register pages yourself, with each
+  source's own tools; the `collect-register-pages` skill explains how and keeps a checklist.
+- The plugin includes the Italian Archive Navigator connector, a remote server. Claude
   sends that server the details of your question (place, year, event, and, for a letter, the
   names and contact details you give). The server only reads its own copy of public data; it
   makes no outgoing requests while answering and sends nothing anywhere.
@@ -52,11 +48,10 @@ or presentations.
   presentation in Google Slides, the `family-presentation` skill saves it, with the images you
   chose, in your own Google Drive through that connector. Nothing goes to Google otherwise.
 
-## Status
+## Where it works
 
-The connector runs at `https://archives-mcp.fiorfelix.com/mcp`, so the plugin works in Claude
-chat, Cowork and Claude Code. To run the server on your own computer instead, see the
-project README.
+The connector is hosted, so the plugin works in Claude chat, Cowork and Claude Code, with
+nothing to set up.
 
 ## Data sources
 

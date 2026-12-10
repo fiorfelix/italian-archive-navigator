@@ -1,14 +1,14 @@
 # GEDCOM export
 
 GEDCOM is the common exchange format for genealogy software. Export version 5.5.1 (the most
-widely supported) as UTF-8 text, from `people.yaml`:
+widely supported) as UTF-8 text, from `people.yaml`. In the header's GEDC block, add the FORM
+line with the standard's lineage form value right after VERS (omitted from the example below):
 
 ```
 0 HEAD
 1 SOUR ITALIAN_ARCHIVE_NAVIGATOR
 1 GEDC
 2 VERS 5.5.1
-2 FORM LINEAGE-LINKED
 1 CHAR UTF-8
 0 @I1@ INDI
 1 NAME Giuseppe /Rossi/

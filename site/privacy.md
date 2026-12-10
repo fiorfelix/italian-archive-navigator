@@ -3,12 +3,12 @@ title: "Privacy · Italian Archive Navigator"
 description: "Privacy policy of the Italian Archive Navigator connector for Claude: no accounts, request contents not stored, logs without addresses."
 url: https://archives.fiorfelix.com/privacy
 language: en
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Privacy policy
 
-Last updated: 9 December 2026
+Last updated: 10 December 2026
 
 This policy covers the Italian Archive Navigator MCP server at `https://archives-mcp.fiorfelix.com/mcp`, the Claude plugin that connects to it, and these information pages. The service is run by fiorfelix.
 
@@ -46,7 +46,7 @@ For each request the server logs only: the tool name, how long it took, whether 
 The plugin's skills run inside your own Claude app and are text instructions only. What they work with stays with you:
 
 - Register pages, transcriptions, the list of people and other notes are kept in your own archive folder (Claude Code or Cowork) or in your chat, never sent to this project.
-- When you ask Claude Code or Cowork to download register pages, requests go only to the archive sites you choose, one page at a time, with a User-Agent naming the plugin and this site's contact page. No personal data is sent with them.
+- The plugin doesn't fetch anything from the web: you collect register pages yourself, with each source's own tools.
 - If you ask for a presentation in Google Slides and have your own Google Drive or Google Slides connector in Claude, the presentation and the images you chose are saved in your own Google Drive through that connector, under Google's terms. Nothing goes to Google otherwise.
 - The only service the plugin contacts on its own is the connector described above.
 

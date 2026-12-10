@@ -3,12 +3,12 @@ title: "Privacy · Italian Archive Navigator"
 description: "Informativa sulla privacy del connettore Italian Archive Navigator per Claude: nessun account, contenuti delle richieste non conservati, log senza indirizzi."
 url: https://archives.fiorfelix.com/it/privacy
 language: it
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Informativa sulla privacy
 
-Ultimo aggiornamento: 9 dicembre 2026
+Ultimo aggiornamento: 10 dicembre 2026
 
 Questa è una traduzione della [versione inglese](https://archives.fiorfelix.com/privacy). In caso di differenze fa fede la versione inglese.
 
@@ -48,7 +48,7 @@ Per ogni richiesta il server registra solo: il nome dello strumento, il tempo im
 Le skill del plugin funzionano nella tua app di Claude e sono solo istruzioni di testo. Ciò su cui lavorano resta a te:
 
 - Pagine dei registri, trascrizioni, elenco delle persone e altre note restano nella tua cartella d'archivio (Claude Code o Cowork) o nella tua chat, e non vengono mai inviati a questo progetto.
-- Quando chiedi a Claude Code o Cowork di scaricare pagine dei registri, le richieste vanno solo ai siti d'archivio che scegli, una pagina alla volta, con uno User-Agent che indica il plugin e la pagina dei contatti di questo sito. Non contengono dati personali.
+- Il plugin non scarica nulla dal web: le pagine dei registri le raccogli tu, con gli strumenti di ciascuna fonte.
 - Se chiedi una presentazione in Google Slides e hai un tuo connettore Google Drive o Google Slides in Claude, la presentazione e le immagini scelte vengono salvate nel tuo Google Drive tramite quel connettore, secondo i termini di Google. Altrimenti nulla va a Google.
 - L'unico servizio che il plugin contatta da solo è il connettore descritto sopra.
 

@@ -10,7 +10,7 @@ every result with its page reference so the user can check it against the image.
 matters more than speed: read slowly, never guess, and say when something is unclear.
 
 This works in every Claude app: the user attaches the page images to the chat. In Claude Code or
-Cowork they can also point to a folder of images. Don't ask the user to install anything, and
+Cowork they can also point to a folder of images. Don't ask the user to add any software, and
 don't fetch pages from Portale Antenati, FamilySearch or similar sites yourself: if the user has
 no images yet, hand over to `collect-register-pages`, which explains how they get them.
 
@@ -63,7 +63,7 @@ After a first reading, go back over every `[?]` and every name:
   Most doubtful names and numbers become clear this way.
 - **Check the image is clean.** Screenshots of an online viewer can carry buttons, tooltips or
   the mouse pointer over the text. If something covers a word, write `[coperto]` and ask the
-  user for a clean image (pointer moved away, or the site's own download).
+  user for a clean image (pointer moved away, or saved with the site's own button).
 - **Don't carry names across lines.** A name already read elsewhere on the page (the mayor, a
   witness, the other parent) is easy to repeat by mistake. Read each name from its own place.
 - **Separate print from hand.** On printed forms, only the handwritten parts are the record;
@@ -74,8 +74,8 @@ After a first reading, go back over every `[?]` and every name:
 ## Output
 
 For every act found, use the format in `references/output-format.md`: the fields, a short
-transcription of the key passage, confidence per field, the page reference (file name and the
-link to the page in its source), and a citation from the connector's `cite_source` tool with
+transcription of the key passage, confidence per field, the page reference (file name and
+where the page is in its source), and a citation from the connector's `cite_source` tool with
 the evidence label (`VERIFIED` when read from the original image).
 
 Then offer to save the results in the archive (`organise-archive`): the transcription next to
@@ -83,8 +83,8 @@ the image, a row in `acts.csv`, and the people and facts in `people.yaml`.
 
 ## Ground rules
 
-- The images come from the user: their own downloads, photographs, or copies from an office.
+- The images come from the user: copies they saved, photographs, or copies from an office.
   If they ask for pages from a site, use the `collect-register-pages` skill.
-- A surname match is not proof of a family link. Say so, and check dates, parents and places
+- A surname match is not proof of a family connection. Say so, and check dates, parents and places
   before linking a record to a person.
 - Records of people who may be alive (events less than 100 years ago, or people born after 1940) are the Comune's to release; don't go looking for them.

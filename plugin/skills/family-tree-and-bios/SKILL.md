@@ -22,24 +22,25 @@ fact its source and evidence label:
 - `FAMILY_ACCOUNT`: from family memory or papers.
 
 When two sources disagree, keep both facts with their sources and say so; don't pick one
-silently. Link people only when the records support it (names, dates, parents and places
-agree), and record an uncertain link as `INFERENCE`.
+silently. Connect people only when the records support it (names, dates, parents and places
+agree), and record an uncertain connection as `INFERENCE`.
 
 ## 2. People who may be alive
 
-Anyone born after 1940, or less than 100 years ago without a known death, is marked
+Anyone born after 1940, or born less than 100 years ago with no known death, is marked
 `living: true` and shown only as "Living person", with no details, in the tree, biographies,
 presentations and exports. Make a fuller copy only if the user explicitly asks, for their own
 private use.
 
 ## 3. The tree
 
-- Write the page in `references/tree-template.md` (the HTML inside its code block, unchanged) to
-  `outputs/<family>-tree.html` and replace the JSON in the `tree-data` block with the people from `people.yaml` (same fields). The page works offline,
-  shows ancestors and descendants of any person, and lists each fact with its label and source.
-  Adding `?view=descendants` to the address opens the descendants view.
+- Build the page described in `references/tree-design.md` and save it as
+  `outputs/<family>-tree.html`, with the people from `people.yaml` inside it. The page works
+  offline, shows ancestors and descendants of any person, and lists each fact with its label
+  and source.
 - One tree per family line, plus a combined one when lines meet.
-- In chat, show the same page as an artifact.
+- In chat, show the same page as a private artifact; don't publish or share it unless the user
+  asks.
 - PDF: where a browser is available, print the page to PDF.
 - GEDCOM: if asked, export following `references/gedcom.md`, leaving out living people.
 
