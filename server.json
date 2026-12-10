@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.fiorfelix/italian-archive-navigator",
+  "title": "Italian Genealogy Archive Navigator",
+  "description": "Italian genealogy: find where an ancestor's birth, marriage, death or military record is kept",
+  "websiteUrl": "https://archives.fiorfelix.com",
+  "repository": {
+    "url": "https://github.com/fiorfelix/italian-archive-navigator",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://archives-mcp.fiorfelix.com/mcp"
+    }
+  ]
+}
