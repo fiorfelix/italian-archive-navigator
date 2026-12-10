@@ -2,7 +2,7 @@
 
 One file per project. The tree page (`tree-design.md`) embeds the same fields as JSON data.
 
-Top level:
+The top level has these fields.
 
 | Field  | Meaning                                 | Example      |
 | ------ | --------------------------------------- | ------------ |

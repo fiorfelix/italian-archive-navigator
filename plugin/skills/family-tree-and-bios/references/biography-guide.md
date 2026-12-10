@@ -5,18 +5,18 @@ records show.
 
 ## Structure
 
-In order:
+In this order.
 
 1. A level-1 heading with the person's name and years, for example "Giuseppe Rossi (1880–1952)".
 2. The life in a few paragraphs of prose, in date order. Each statement ends with a footnote
-   marker. For example: Giuseppe Antonio Rossi was born on 5 March 1880 in Montefiore, son of
+   marker. For example, Giuseppe Antonio Rossi was born on 5 March 1880 in Montefiore, son of
    Luigi, a farmer, and Maria Bianchi [footnote 1]. In 1905 he married Rosa Verdi there
    [footnote 2].
 3. A level-2 heading "Open questions", with one bullet per question and the next record to
-   check. For example: Where did the family live before 1880? Next: the 1871–1881 population
+   check. For example, Where did the family live before 1880? Next: the 1871–1881 population
    register (Comune).
 4. The footnotes, using Markdown footnote syntax, each with the citation and the evidence label.
-   For example, footnote 1: Comune di Montefiore, Nati 1880, atto n. 45 (VERIFIED); footnote 2:
+   For example, footnote 1 reads Comune di Montefiore, Nati 1880, atto n. 45 (VERIFIED); footnote 2 reads
    Comune di Montefiore, Matrimoni 1905, index (INDEX: act not yet seen).
 
 ## Writing rules

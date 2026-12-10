@@ -58,11 +58,11 @@ File names below are shown without their extension; each file keeps the extensio
 
 ## overview.markdown (archive) template
 
-Write it as a Markdown file with these parts, in order:
+Write it as a Markdown file with these parts, in this order.
 
 1. A level-1 heading with the family or project name.
-2. Three lines: "Surnames researched:", "Places:" and "Started:" followed by the date.
+2. Three lines, "Surnames researched:", "Places:" and "Started:" followed by the date.
 3. A level-2 heading "What's where", with a short description of the layout above.
-4. A level-2 heading "Privacy", with this text: This archive contains family information. Keep
+4. A level-2 heading "Privacy", with this text. This archive contains family information. Keep
    it private. People who may be alive are recorded but not included in anything shared.
-5. A level-2 heading "Change log", with one bullet per addition: the date, then what was added.
+5. A level-2 heading "Change log", with one bullet per addition, giving the date, then what was added.

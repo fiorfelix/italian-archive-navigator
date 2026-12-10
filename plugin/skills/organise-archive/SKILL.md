@@ -23,15 +23,15 @@ letters and results can be found again and checked against their sources.
 
 Create this layout (see `references/archive-layout.md` for details and examples):
 
-- `<project>/`
+- the project folder
   - `overview.markdown`: what is where, the surnames and places being researched, privacy note
   - `sources.csv`: one row per register or document used
   - `acts.csv`: one row per act found
   - `people.yaml`: the people and facts found (used for the tree and biographies)
-  - `registers/<comune>/<series>/`: page images as obtained
-  - `indexes/<comune>/`: index pages and their transcriptions
-  - `acts/<comune>/`: crops and transcriptions of individual acts
-  - `letters/sent/` and `letters/replies/`
+  - `registers`, with a folder per comune and per series inside: page images as obtained
+  - `indexes`, with a folder per comune inside: index pages and their transcriptions
+  - `acts`, with a folder per comune inside: crops and transcriptions of individual acts
+  - `letters`, with `sent` and `replies` folders inside
   - `outputs/`: trees, biographies, presentations
 
 ## 3. Naming

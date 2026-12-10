@@ -125,27 +125,35 @@ describe('plugin folder passes the directory text policy', () => {
 
   it('names no address-like word that the published version does not have', () => {
     // Once live, an update that "names a new web address" is refused, and the check counts
-    // file paths and names with an extension. This list is what the published plugin has;
+    // file paths, at-sign ids and names with an extension. This list is what the published plugin has;
     // adding to it means the update needs an appeal.
     const KNOWN = new Set([
-      '//archives-mcp.fiorfelix.com',
+      '-i/-e/-o/-a',
+      '/',
+      '//archives-mcp.fiorfelix.com/mcp',
       '//archives.fiorfelix.com',
-      '//github.com',
+      '//archives.fiorfelix.com/contact',
+      '//archives.fiorfelix.com/privacy',
+      '//github.com/fiorfelix/italian-archive-navigator',
+      '/Surname/',
       'Ant.o',
       'Franc.o',
       'Gius.e',
       'a.m',
-      'p.m',
-      'q.m',
-      'e.g',
-      'rule.verified',
       'acts.csv',
-      'sources.csv',
-      'people.yaml',
-      'overview.markdown',
+      'and/or',
+      'e.g',
+      'esposto/a',
+      'family-history/<project>',
+      'marito/moglie',
+      'outputs/',
       'outputs/<family>-tree.html',
+      'outputs/bios/',
+      'overview.markdown',
+      'p.m',
       'people-schema.md',
-      'tree-design.md',
+      'people.yaml',
+      'q.m',
       'references/archive-layout.md',
       'references/biography-guide.md',
       'references/deck-outline.md',
@@ -156,10 +164,16 @@ describe('plugin folder passes the directory text policy', () => {
       'references/sources.md',
       'references/tree-design.md',
       'registers/<comune>/<series>/<comune>_<year>_<series>_img<M>.jpg',
+      'rule.verified',
+      'sources.csv',
+      'tree-design.md',
+      'vedova/o',
     ]);
     const found = new Set<string>();
     for (const p of files(ROOT))
-      for (const m of readFileSync(p, 'utf8').matchAll(/[\w@/<>-]+(?:\.[A-Za-z][\w-]*)+/g))
+      for (const m of readFileSync(p, 'utf8').matchAll(
+        /[\w@/<>.-]*[@/][\w@/<>.-]*|[\w@/<>-]+(?:\.[A-Za-z][\w-]*)+/g,
+      ))
         found.add(m[0]);
     expect([...found].filter((t) => !KNOWN.has(t)).sort()).toEqual([]);
   });
