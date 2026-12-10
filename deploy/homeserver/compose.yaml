@@ -41,7 +41,7 @@ services:
     networks: [internal]
 
   tunnel:
-    image: cloudflare/cloudflared:2026.11.2
+    image: cloudflare/cloudflared:2026.12.0
     restart: unless-stopped
     command: tunnel --no-autoupdate run
     # TUNNEL_TOKEN=... lives in tunnel.env next to this file (mode 600, never committed).
