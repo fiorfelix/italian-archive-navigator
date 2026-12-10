@@ -22,6 +22,12 @@ A read-only connector for Claude. Ask about a place, a year and an event, and Cl
 
 ## Add it to Claude
 
+Easiest: add it from the Claude directory. The plugin brings the connector together with six research skills: reading register pages, collecting them, organising your archive, the family tree and biographies, and a family presentation.
+
+[Open it in the Claude directory ↗](https://claude.ai/directory/italian-archive-navigator)
+
+### Or add only the connector, by hand
+
 Two clicks to copy and open, then paste. It takes under a minute.
 
 On a phone? Adding is easiest on a computer: open claude.ai in any browser there and follow these steps. The connector then appears in the Claude app on your phone too.
@@ -412,6 +418,12 @@ Changes to this policy are published on this page with a new date. For privacy q
 Un connettore per Claude, in sola lettura. Indica un luogo, un anno e un evento: Claude trova come si chiamava il luogo e a quale comune apparteneva, quali atti esistono e quale ufficio ne conserva oggi ciascuna copia, l'indirizzo e la PEC di quell'ufficio, scrive la lettera di richiesta e prepara la citazione di ciò che trovi.
 
 ## Aggiungilo a Claude
+
+Il modo più semplice: aggiungilo dalla directory di Claude. Il plugin porta il connettore insieme a sei competenze di ricerca: lettura delle pagine dei registri, raccolta delle pagine, organizzazione dell'archivio, albero genealogico e biografie, e una presentazione sulla famiglia.
+
+[Aprilo nella directory di Claude ↗](https://claude.ai/directory/italian-archive-navigator)
+
+### Oppure aggiungi solo il connettore, a mano
 
 Copia l'indirizzo, apri le impostazioni e incolla. Basta un minuto.
 

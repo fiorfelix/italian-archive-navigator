@@ -12,6 +12,12 @@ Un connettore per Claude, in sola lettura. Indica un luogo, un anno e un evento:
 
 ## Aggiungilo a Claude
 
+Il modo più semplice: aggiungilo dalla directory di Claude. Il plugin porta il connettore insieme a sei competenze di ricerca: lettura delle pagine dei registri, raccolta delle pagine, organizzazione dell'archivio, albero genealogico e biografie, e una presentazione sulla famiglia.
+
+[Aprilo nella directory di Claude ↗](https://claude.ai/directory/italian-archive-navigator)
+
+### Oppure aggiungi solo il connettore, a mano
+
 Copia l'indirizzo, apri le impostazioni e incolla. Basta un minuto.
 
 Sei sul telefono? È più semplice aggiungerlo da un computer: apri claude.ai in un browser e segui questi passaggi. Il connettore comparirà poi anche nell'app Claude sul telefono.

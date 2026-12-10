@@ -12,6 +12,12 @@ A read-only connector for Claude. Ask about a place, a year and an event, and Cl
 
 ## Add it to Claude
 
+Easiest: add it from the Claude directory. The plugin brings the connector together with six research skills: reading register pages, collecting them, organising your archive, the family tree and biographies, and a family presentation.
+
+[Open it in the Claude directory ↗](https://claude.ai/directory/italian-archive-navigator)
+
+### Or add only the connector, by hand
+
 Two clicks to copy and open, then paste. It takes under a minute.
 
 On a phone? Adding is easiest on a computer: open claude.ai in any browser there and follow these steps. The connector then appears in the Claude app on your phone too.

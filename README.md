@@ -5,7 +5,8 @@ what the place was called and which comune it belonged to, which records exist a
 them today, and drafts a letter in Italian to ask for them. Every rule cites its sources, and
 answers say when a rule is not yet confirmed from an official source.
 
-**Use it in Claude:** add a custom connector with the address
+**Use it in Claude:** add the plugin from the Claude directory
+(https://claude.ai/directory/italian-archive-navigator), which includes the connector and six research skills, or add a custom connector with the address
 `https://archives-mcp.fiorfelix.com/mcp` (no sign-in). Instructions, examples, sources and the
 privacy policy: https://archives.fiorfelix.com.
 
