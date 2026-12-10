@@ -35,6 +35,10 @@ const COMMAND: [string, RegExp][] = [
   ['address query', /\?[a-z]+=/i],
 ];
 
+// A file name whose extension is also an internet domain ending (".md" is Moldova) can read as
+// a bare domain to the directory's check. Only the plugin's own file names are allowed.
+const DOMAIN_LIKE = /\b[\w<>-]+(\.[\w<>-]+)*\.([a-z]{2}|com|net|org|gov|edu|int|zip|mov|app|dev|biz|xyz|top|info|site|online)\b/gi;
+
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const p = join(dir, name);
@@ -59,7 +63,14 @@ function findings(path: string): string[] {
   const lenient = rel === 'README.md' || rel === 'LICENSE';
   const rules = [...(lenient ? [] : ADDRESS), ...(rel === 'LICENSE' ? [] : COMMAND)];
   const out: string[] = [];
+  const own = new Set(files(ROOT).map((f) => f.split('/').pop()));
   text.split('\n').forEach((line, i) => {
+    if (!lenient) {
+      for (const m of line.replace(/https?:\/\/\S+/g, '').matchAll(DOMAIN_LIKE)) {
+        const name = m[0].split('/').pop() ?? '';
+        if (!own.has(name) && !/^(e\.g|i\.e)$/i.test(m[0])) out.push(`${rel}:${i + 1} domain-like name: ${m[0]}`);
+      }
+    }
     for (const [label, re] of rules) {
       // In the README, a web address may itself contain words such as "contact"; check the
       // line with addresses removed so only the surrounding words count.

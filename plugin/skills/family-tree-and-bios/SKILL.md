@@ -46,7 +46,7 @@ private use.
 
 ## 4. Biographies
 
-Write one Markdown file per person in `outputs/bios/`, following
+Write one Markdown file per person in `outputs/bios/` (with the `.markdown` extension), following
 `references/biography-guide.md`: a short narrative in plain language where every statement has
 a footnote with its source and evidence label, uncertainty said plainly, and a list of open
 questions and next records to look for (use the connector's `which_records_exist` and

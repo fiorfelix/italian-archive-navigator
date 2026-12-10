@@ -4,7 +4,7 @@
 
 ```
 rossi-family/
-  overview.md
+  overview.markdown
   sources.csv
   acts.csv
   people.yaml
@@ -23,7 +23,7 @@ rossi-family/
     replies/2026-12-05_comune-montefiore_reply.pdf
   outputs/
     rossi-tree.html
-    bios/rossi-giuseppe-1880.md
+    bios/rossi-giuseppe-1880.markdown
 ```
 
 ## sources.csv columns
@@ -59,7 +59,7 @@ rossi-family/
 | `citation`                             | from the `cite_source` tool                                            |
 | `notes`                                | marginal notes, doubts, cross-references                               |
 
-## overview.md (archive) template
+## overview.markdown (archive) template
 
 ```markdown
 # <Family or project name>

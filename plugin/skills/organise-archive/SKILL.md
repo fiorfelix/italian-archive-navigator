@@ -25,7 +25,7 @@ Create this layout (see `references/archive-layout.md` for details and examples)
 
 ```
 <project>/
-  overview.md      what is where, the surnames and places being researched, privacy note
+  overview.markdown      what is where, the surnames and places being researched, privacy note
   sources.csv      one row per register or document used
   acts.csv         one row per act found
   people.yaml      the people and facts found (used for the tree and biographies)
@@ -66,4 +66,4 @@ can find the original again.
 - People who may be alive (born after 1940, or less than 100 years ago without a death record)
   are kept private: record them, but leave their details out of anything shared.
 - Suggest a backup when the archive grows: the Drive mirror, or a dated archive file.
-- Keep a short change log at the end of `overview.md` (date, what was added).
+- Keep a short change log at the end of `overview.markdown` (date, what was added).

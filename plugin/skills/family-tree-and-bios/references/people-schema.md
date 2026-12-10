@@ -23,7 +23,7 @@ people:
         evidence: VERIFIED # VERIFIED, INDEX, SECONDARY, INFERENCE, FAMILY_ACCOUNT
         source: 'Comune di Montefiore, Nati 1880, atto n. 45' # citation (cite_source)
         act_id: montefiore-1880-nati-45 # row in acts.csv, if any
-    bio: bios/rossi-giuseppe-1880.md
+    bio: bios/rossi-giuseppe-1880.markdown
     notes: 'Two Giuseppe Rossi born in 1880 in the same comune: check parents.'
 ```
 
