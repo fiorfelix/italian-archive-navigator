@@ -123,6 +123,47 @@ describe('plugin folder passes the directory text policy', () => {
     expect(bad).toEqual([]);
   });
 
+  it('names no address-like word that the published version does not have', () => {
+    // Once live, an update that "names a new web address" is refused, and the check counts
+    // file paths and names with an extension. This list is what the published plugin has;
+    // adding to it means the update needs an appeal.
+    const KNOWN = new Set([
+      '//archives-mcp.fiorfelix.com',
+      '//archives.fiorfelix.com',
+      '//github.com',
+      'Ant.o',
+      'Franc.o',
+      'Gius.e',
+      'a.m',
+      'p.m',
+      'q.m',
+      'e.g',
+      'rule.verified',
+      'acts.csv',
+      'sources.csv',
+      'people.yaml',
+      'overview.markdown',
+      'outputs/<family>-tree.html',
+      'people-schema.md',
+      'tree-design.md',
+      'references/archive-layout.md',
+      'references/biography-guide.md',
+      'references/deck-outline.md',
+      'references/gedcom.md',
+      'references/output-format.md',
+      'references/people-schema.md',
+      'references/reading-guide.md',
+      'references/sources.md',
+      'references/tree-design.md',
+      'registers/<comune>/<series>/<comune>_<year>_<series>_img<M>.jpg',
+    ]);
+    const found = new Set<string>();
+    for (const p of files(ROOT))
+      for (const m of readFileSync(p, 'utf8').matchAll(/[\w@/<>-]+(?:\.[A-Za-z][\w-]*)+/g))
+        found.add(m[0]);
+    expect([...found].filter((t) => !KNOWN.has(t)).sort()).toEqual([]);
+  });
+
   it('contains only Markdown, JSON and the licence (no images, fonts or SVG)', () => {
     // The directory refuses images and fonts the plugin doesn't use (it can't check them),
     // and SVG counts as text that can carry addresses. The listing icon is set in the portal.

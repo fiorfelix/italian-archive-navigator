@@ -22,7 +22,7 @@ Each person:
 | parents | list of ids; father first when known                                                          | [p2, p3]                                                           |
 | spouses | list of ids                                                                                   | [p4]                                                               |
 | facts   | a list of facts, with the fields below                                                        |                                                                    |
-| bio     | the biography file, relative to outputs                                                       | bios/rossi-giuseppe-1880.markdown                                  |
+| bio     | the biography file in the bios folder, without extension                                      | rossi-giuseppe-1880                                                |
 | notes   | free text                                                                                     | Two Giuseppe Rossi born in 1880 in the same comune: check parents. |
 
 Each fact:

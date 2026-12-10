@@ -2,27 +2,26 @@
 
 ## Example (invented family and places)
 
-- `rossi-family/`
-  - `overview.markdown`
-  - `sources.csv`
-  - `acts.csv`
-  - `people.yaml`
-  - `registers/`
-    - `montefiore/nati/montefiore_1880_nati_img045.jpg`
-    - `montefiore/matrimoni/montefiore_1905_matrimoni_img012.jpg`
-  - `indexes/`
-    - `montefiore/montefiore_1880_nati_index_img098.jpg`
-    - `montefiore/montefiore_1880_nati_index_img098.txt`
-  - `acts/`
-    - `montefiore/montefiore_1880_nati_act45_img046_body.jpg`
-    - `montefiore/montefiore_1880_nati_act45_img046_margin.jpg`
-    - `montefiore/montefiore_1880_nati_act45.txt`
-  - `letters/`
-    - `sent/2026-11-20_comune-montefiore_copia-integrale.txt`
-    - `replies/2026-12-05_comune-montefiore_reply.pdf`
-  - `outputs/`
-    - `rossi-tree.html`
-    - `bios/rossi-giuseppe-1880.markdown`
+File names below are shown without their extension; each file keeps the extension it has
+(image, text or PDF). The four files at the top are the ones listed in the layout.
+
+- `rossi-family`: overview, sources, acts and people files
+  - `registers`
+    - `montefiore` then `nati`: page image `montefiore_1880_nati_img045`
+    - `montefiore` then `matrimoni`: page image `montefiore_1905_matrimoni_img012`
+  - `indexes`
+    - `montefiore`: index page image `montefiore_1880_nati_index_img098` and its transcription
+      with the same name
+  - `acts`
+    - `montefiore`: crops `montefiore_1880_nati_act45_img046_body` and
+      `montefiore_1880_nati_act45_img046_margin`, and the transcription
+      `montefiore_1880_nati_act45`
+  - `letters`
+    - `sent`: `2026-11-20_comune-montefiore_copia-integrale`
+    - `replies`: `2026-12-05_comune-montefiore_reply`
+  - `outputs`
+    - the tree page `rossi-tree`
+    - `bios`: the biography `rossi-giuseppe-1880`
 
 ## sources.csv columns
 
