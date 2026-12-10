@@ -20,6 +20,8 @@ Il modo più semplice: aggiungilo dalla directory di Claude. Il plugin porta il 
 
 Copia l'indirizzo, apri le impostazioni e incolla. Basta un minuto.
 
+Salta questo passaggio se hai aggiunto il plugin dalla directory: include già il connettore, e aggiungerlo due volte dà a Claude due copie di ogni strumento.
+
 Sei sul telefono? È più semplice aggiungerlo da un computer: apri claude.ai in un browser e segui questi passaggi. Il connettore comparirà poi anche nell'app Claude sul telefono.
 
 `https://archives-mcp.fiorfelix.com/mcp`

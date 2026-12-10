@@ -30,6 +30,8 @@ Easiest: add it from the Claude directory. The plugin brings the connector toget
 
 Two clicks to copy and open, then paste. It takes under a minute.
 
+Skip this if you added the plugin from the directory: it already includes the connector, and adding it twice gives Claude two copies of every tool.
+
 On a phone? Adding is easiest on a computer: open claude.ai in any browser there and follow these steps. The connector then appears in the Claude app on your phone too.
 
 `https://archives-mcp.fiorfelix.com/mcp`
@@ -426,6 +428,8 @@ Il modo più semplice: aggiungilo dalla directory di Claude. Il plugin porta il 
 ### Oppure aggiungi solo il connettore, a mano
 
 Copia l'indirizzo, apri le impostazioni e incolla. Basta un minuto.
+
+Salta questo passaggio se hai aggiunto il plugin dalla directory: include già il connettore, e aggiungerlo due volte dà a Claude due copie di ogni strumento.
 
 Sei sul telefono? È più semplice aggiungerlo da un computer: apri claude.ai in un browser e segui questi passaggi. Il connettore comparirà poi anche nell'app Claude sul telefono.
 
