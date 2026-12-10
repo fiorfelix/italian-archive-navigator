@@ -1,9 +1,9 @@
 ---
-title: "When your ancestor's Italian town changed its name · Italian Archive Navigator"
+title: "When your ancestor's Italian town changed its name · Italian Genealogy Archive Navigator"
 description: "Italian comuni have been renamed, merged, split and moved between provinces since 1861. How to find today's comune and the right office for an old place name."
 url: https://archives.fiorfelix.com/guides/italian-town-name-changes
 language: en
-updated: 2026-11-24
+updated: 2026-12-10
 ---
 
 [All guides](https://archives.fiorfelix.com/guides)
@@ -39,7 +39,7 @@ So a birth "in Corneto, province of Rome" in 1880 is today in the comune of Tarq
 
 ## Ask Claude
 
-With the Italian Archive Navigator connector in Claude, you can ask this for any place and year, and get the office's address and PEC and a request letter. [Add it to Claude](https://archives.fiorfelix.com/#add); it is free and needs no account.
+With the Italian Genealogy Archive Navigator connector in Claude, you can ask this for any place and year, and get the office's address and PEC and a request letter. [Add it to Claude](https://archives.fiorfelix.com/#add); it is free and needs no account.
 
 ## Sources
 

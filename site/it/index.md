@@ -1,6 +1,6 @@
 ---
-title: "Italian Archive Navigator · Trovare gli atti di nascita, matrimonio e morte degli antenati"
-description: "Scopri dove si trova oggi l'atto di nascita, matrimonio, morte o il foglio matricolare di un antenato, l'indirizzo e la PEC dell'ufficio e la lettera di richiesta. Un connettore gratuito per Claude."
+title: "Genealogia italiana: trovare gli atti di nascita, matrimonio e morte degli antenati · Italian\nGenealogy Archive Navigator"
+description: "Genealogia italiana e albero genealogico: scopri dove si trova oggi l'atto di nascita, matrimonio, morte o il foglio matricolare di un antenato, l'indirizzo e la PEC dell'ufficio e la lettera di richiesta. Un connettore gratuito per Claude."
 url: https://archives.fiorfelix.com/it/
 language: it
 updated: 2026-12-10
@@ -21,7 +21,7 @@ Sei sul telefono? È più semplice aggiungerlo da un computer: apri claude.ai in
 [Apri le impostazioni dei connettori di Claude ↗](https://claude.ai/customize/connectors)
 
 1. Fai clic su **+** e scegli l'opzione per aggiungere un connettore personalizzato (*Add custom connector*).
-2. Nome: `Italian Archive Navigator`. Incolla l'indirizzo nel campo URL.
+2. Nome: `Italian Genealogy Archive Navigator`. Incolla l'indirizzo nel campo URL.
 3. Se richiesto, scegli l'opzione senza accesso (*No sign-in*), poi conferma.
 
 Poi, in una nuova chat, fai una domanda come "Dove si trova l'atto di nascita del 1880 di Montefiore dell'Aso?". Basta aggiungerlo una volta dal sito o dall'app desktop di Claude e funziona anche nelle app per telefono. Nei piani Team ed Enterprise lo aggiunge un amministratore (Owner) nelle impostazioni dell'organizzazione. Non serve alcun account e nulla viene mai inviato a tuo nome.
@@ -120,4 +120,4 @@ Domande, risposte sbagliate o una regola da correggere: usa il [modulo di contat
 
 Il navigatore ti ha aiutato a trovare l'atto di un antenato, o l'ufficio giusto a cui scrivere? Un breve messaggio fa sempre piacere: [invia un ringraziamento](https://archives.fiorfelix.com/it/contatti?topic=thanks). Se vuoi, indica per quale comune o tipo di atto ti è stato utile: aiuta a capire cosa migliorare. Non inserire dati di persone viventi. I messaggi non vengono mai pubblicati senza il tuo permesso.
 
-Italian Archive Navigator è un progetto indipendente. Non è collegato ad Anthropic, al Ministero della Cultura, agli Archivi di Stato, all'ISTAT, all'AgID o all'Esercito Italiano.
+Italian Genealogy Archive Navigator è un progetto indipendente. Non è collegato ad Anthropic, al Ministero della Cultura, agli Archivi di Stato, all'ISTAT, all'AgID o all'Esercito Italiano.

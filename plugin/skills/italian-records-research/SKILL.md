@@ -5,7 +5,7 @@ description: Research Italian ancestors' records. Use when the user asks where a
 
 # Italian records research
 
-The Italian Archive Navigator connector answers from official open data (ISTAT, IndicePA) and
+The Italian Genealogy Archive Navigator connector answers from official open data (ISTAT, IndicePA) and
 from rules that cite their sources. Work through the steps that the question needs, in this
 order, and report what each answer is based on.
 

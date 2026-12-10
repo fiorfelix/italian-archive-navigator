@@ -1,9 +1,9 @@
 ---
-title: "Se il comune del tuo antenato ha cambiato nome · Italian Archive Navigator"
+title: "Se il comune del tuo antenato ha cambiato nome · Italian Genealogy Archive Navigator"
 description: "Dal 1861 i comuni italiani sono stati rinominati, fusi, divisi e spostati tra province. Come trovare il comune di oggi e l'ufficio giusto per un vecchio nome di luogo."
 url: https://archives.fiorfelix.com/it/guide/comune-cambiato-nome
 language: it
-updated: 2026-11-24
+updated: 2026-12-10
 ---
 
 [Tutte le guide](https://archives.fiorfelix.com/it/guide)
@@ -39,7 +39,7 @@ Una nascita "a Corneto, provincia di Roma" nel 1880 si trova quindi oggi nel com
 
 ## Chiedilo a Claude
 
-Con il connettore Italian Archive Navigator in Claude puoi chiederlo per qualsiasi luogo e anno, e ottenere indirizzo e PEC dell'ufficio e la lettera di richiesta. [Aggiungilo a Claude](https://archives.fiorfelix.com/it/#aggiungi): è gratuito e non serve un account.
+Con il connettore Italian Genealogy Archive Navigator in Claude puoi chiederlo per qualsiasi luogo e anno, e ottenere indirizzo e PEC dell'ufficio e la lettera di richiesta. [Aggiungilo a Claude](https://archives.fiorfelix.com/it/#aggiungi): è gratuito e non serve un account.
 
 ## Fonti
 

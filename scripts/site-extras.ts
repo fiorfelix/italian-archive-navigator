@@ -382,7 +382,7 @@ export function sitemap(pages: Page[], dates: Map<string, string>): string {
   ].join('\n');
 }
 
-const LLMS_INTRO = `# Italian Archive Navigator
+const LLMS_INTRO = `# Italian Genealogy Archive Navigator
 
 > A free, read-only MCP connector for Claude for Italian family-history research. Given a place, a year and an event, it finds what the place was called and which comune it belonged to, which records exist (civil registration, parish registers, military records) and which office holds each copy today, the office's address and certified e-mail (PEC), drafts a request letter in Italian, and formats a citation. Published by fiorfelix.
 

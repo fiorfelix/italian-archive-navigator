@@ -50,7 +50,7 @@ person" card only: their spouses are not named and their children are not expand
 ## Details panel
 
 The person's name, then one row per fact: type, date (written out, for example 5 March 1880,
-or as recorded when approximate), place and value joined by ` · `, the evidence label as a
+or as recorded when approximate), place and value joined by `·`, the evidence label as a
 small coloured badge, and the source below it in smaller muted text. When two facts disagree,
 add a short note under them saying the sources disagree. Then a "Biography" entry that opens
 the biography file (the `bio` path, relative to `outputs/`) if there is one, and notes. A living

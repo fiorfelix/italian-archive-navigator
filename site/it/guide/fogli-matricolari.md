@@ -1,9 +1,9 @@
 ---
-title: "Fogli matricolari e liste di leva: dove trovarli · Italian Archive Navigator"
+title: "Fogli matricolari e liste di leva: dove trovarli · Italian Genealogy Archive Navigator"
 description: "Dove si trovano le liste di leva e i fogli matricolari dell'Esercito: Archivio di Stato, Ufficio documentale dell'Esercito o Ministero della Difesa."
 url: https://archives.fiorfelix.com/it/guide/fogli-matricolari
 language: it
-updated: 2026-11-24
+updated: 2026-12-10
 ---
 
 [Tutte le guide](https://archives.fiorfelix.com/it/guide)
@@ -34,7 +34,7 @@ Il Ministero della Difesa pubblica una tabella (*Guida matricolare*) con l'uffic
 
 ## Chiedilo a Claude
 
-Con il connettore Italian Archive Navigator in Claude puoi chiederlo per qualsiasi luogo e anno, e ottenere indirizzo e PEC dell'ufficio e la lettera di richiesta. [Aggiungilo a Claude](https://archives.fiorfelix.com/it/#aggiungi): è gratuito e non serve un account.
+Con il connettore Italian Genealogy Archive Navigator in Claude puoi chiederlo per qualsiasi luogo e anno, e ottenere indirizzo e PEC dell'ufficio e la lettera di richiesta. [Aggiungilo a Claude](https://archives.fiorfelix.com/it/#aggiungi): è gratuito e non serve un account.
 
 ## Fonti
 

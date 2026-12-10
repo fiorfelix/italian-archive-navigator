@@ -1,6 +1,6 @@
 ---
-title: "Privacy · Italian Archive Navigator"
-description: "Privacy policy of the Italian Archive Navigator connector for Claude: no accounts, request contents not stored, logs without addresses."
+title: "Privacy · Italian Genealogy Archive Navigator"
+description: "Privacy policy of the Italian Genealogy Archive Navigator connector for Claude: no accounts, request contents not stored, logs without addresses."
 url: https://archives.fiorfelix.com/privacy
 language: en
 updated: 2026-12-10
@@ -10,7 +10,7 @@ updated: 2026-12-10
 
 Last updated: 10 December 2026
 
-This policy covers the Italian Archive Navigator MCP server at `https://archives-mcp.fiorfelix.com/mcp`, the Claude plugin that connects to it, and these information pages. The service is run by fiorfelix.
+This policy covers the Italian Genealogy Archive Navigator MCP server at `https://archives-mcp.fiorfelix.com/mcp`, the Claude plugin that connects to it, and these information pages. The service is run by fiorfelix.
 
 ## What the service is
 

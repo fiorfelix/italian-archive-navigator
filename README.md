@@ -1,4 +1,4 @@
-# Italian Archive Navigator
+# Italian Genealogy Archive Navigator
 
 A read-only MCP server for Italian family-history research. Given a place and a date, it says
 what the place was called and which comune it belonged to, which records exist and who holds

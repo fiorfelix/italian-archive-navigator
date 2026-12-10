@@ -3,7 +3,7 @@ title: "Italian military service records (fogli matricolari): where to find them
 description: "Where Italian Army conscription lists and service records (fogli matricolari) are kept: the State Archive, the Army documentation office, or the Ministry of Defence."
 url: https://archives.fiorfelix.com/guides/italian-military-records
 language: en
-updated: 2026-11-24
+updated: 2026-12-10
 ---
 
 [All guides](https://archives.fiorfelix.com/guides)
@@ -34,7 +34,7 @@ The Ministry of Defence publishes a table (*Guida matricolare*) of which office 
 
 ## Ask Claude
 
-With the Italian Archive Navigator connector in Claude, you can ask this for any place and year, and get the office's address and PEC and a request letter. [Add it to Claude](https://archives.fiorfelix.com/#add); it is free and needs no account.
+With the Italian Genealogy Archive Navigator connector in Claude, you can ask this for any place and year, and get the office's address and PEC and a request letter. [Add it to Claude](https://archives.fiorfelix.com/#add); it is free and needs no account.
 
 ## Sources
 

@@ -1,9 +1,9 @@
 ---
-title: "Guide alla ricerca degli atti degli antenati · Italian Archive Navigator"
+title: "Guide alla ricerca degli atti degli antenati · Italian Genealogy Archive Navigator"
 description: "Guide brevi con fonti ufficiali: dove si trovano gli atti di stato civile, come chiederne copia, comuni che hanno cambiato nome, fogli matricolari."
 url: https://archives.fiorfelix.com/it/guide
 language: it
-updated: 2026-11-24
+updated: 2026-12-10
 ---
 
 # Guide alla ricerca genealogica in Italia

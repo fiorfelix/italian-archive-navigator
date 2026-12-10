@@ -1,9 +1,9 @@
 ---
-title: "Italian civil records: Comune or State Archive? · Italian Archive Navigator"
+title: "Italian civil records: Comune or State Archive? · Italian Genealogy Archive Navigator"
 description: "Why Italian birth, marriage and death records exist in two originals, which one the Comune keeps, which one is at the Archivio di Stato, and where to look before 1866."
 url: https://archives.fiorfelix.com/guides/comune-or-state-archive
 language: en
-updated: 2026-11-24
+updated: 2026-12-10
 ---
 
 [All guides](https://archives.fiorfelix.com/guides)
@@ -37,7 +37,7 @@ It depends on the state the place belonged to. Many areas had Napoleonic civil r
 
 ## Ask Claude
 
-With the Italian Archive Navigator connector in Claude, you can ask this for any place and year, and get the office's address and PEC and a request letter. [Add it to Claude](https://archives.fiorfelix.com/#add); it is free and needs no account.
+With the Italian Genealogy Archive Navigator connector in Claude, you can ask this for any place and year, and get the office's address and PEC and a request letter. [Add it to Claude](https://archives.fiorfelix.com/#add); it is free and needs no account.
 
 ## Sources
 

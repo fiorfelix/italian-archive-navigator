@@ -1,9 +1,9 @@
 ---
-title: "Come richiedere l'atto di nascita di un antenato · Italian Archive Navigator"
+title: "Come richiedere l'atto di nascita di un antenato · Italian Genealogy Archive Navigator"
 description: "A chi scrivere, cosa indicare e quale documento chiedere (certificato, estratto per riassunto o per copia integrale) per un atto di nascita, matrimonio o morte."
 url: https://archives.fiorfelix.com/it/guide/richiedere-atto-di-nascita
 language: it
-updated: 2026-11-24
+updated: 2026-12-10
 ---
 
 [Tutte le guide](https://archives.fiorfelix.com/it/guide)
@@ -43,7 +43,7 @@ Gli atti recenti e quelli di persone viventi sono protetti: il Comune decide cos
 
 ## Chiedilo a Claude
 
-Con il connettore Italian Archive Navigator in Claude puoi chiederlo per qualsiasi luogo e anno, e ottenere indirizzo e PEC dell'ufficio e la lettera di richiesta. [Aggiungilo a Claude](https://archives.fiorfelix.com/it/#aggiungi): è gratuito e non serve un account.
+Con il connettore Italian Genealogy Archive Navigator in Claude puoi chiederlo per qualsiasi luogo e anno, e ottenere indirizzo e PEC dell'ufficio e la lettera di richiesta. [Aggiungilo a Claude](https://archives.fiorfelix.com/it/#aggiungi): è gratuito e non serve un account.
 
 ## Fonti
 

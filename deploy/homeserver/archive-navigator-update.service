@@ -1,6 +1,6 @@
 # systemd user service: copy to ~/.config/systemd/user/ (see README.md).
 [Unit]
-Description=Update the Italian Archive Navigator server (code and official data)
+Description=Update the Italian Genealogy Archive Navigator server (code and official data)
 Wants=network-online.target
 After=network-online.target
 

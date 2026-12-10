@@ -1,6 +1,6 @@
 ---
-title: "Italian Archive Navigator · Find Italian birth, marriage and death records"
-description: "Find where an Italian ancestor's birth, marriage, death or military record is kept today, the office's address and PEC, and a request letter in Italian. A free connector for Claude."
+title: "Italian Genealogy Archive Navigator · Find Italian ancestry records: birth, marriage, death"
+description: "Italian genealogy and family history: find where an Italian ancestor's birth, marriage, death or military record is kept today, the office's address and PEC, and a request letter in Italian. A free connector for Claude."
 url: https://archives.fiorfelix.com/
 language: en
 updated: 2026-12-10
@@ -21,7 +21,7 @@ On a phone? Adding is easiest on a computer: open claude.ai in any browser there
 [Open Claude's connector settings ↗](https://claude.ai/customize/connectors)
 
 1. Click **+ Add**, then **Add custom connector**.
-2. Name: `Italian Archive Navigator`. Paste the address in the URL field.
+2. Name: `Italian Genealogy Archive Navigator`. Paste the address in the URL field.
 3. Choose **No sign-in** (if asked), then **Add**. Done.
 
 Then, in a new chat, ask a question such as "Where is the 1880 birth record for Montefiore dell'Aso kept?". Add it once on the Claude website or desktop app and it also works in the Claude mobile apps. On Team and Enterprise plans, an Owner adds it under Organization settings, Connectors. No account is needed, and nothing is ever sent on your behalf.
@@ -118,4 +118,4 @@ Questions, wrong answers or a record rule that needs correcting: use the [contac
 
 Did the navigator help you find an ancestor's record, or the right office to write to? A short note is always welcome: [send a thank-you](https://archives.fiorfelix.com/contact?topic=thanks). If you like, tell us which comune or kind of record it helped with; it shows which parts are worth improving. Please leave out details of living people. Messages are never published without your permission.
 
-Italian Archive Navigator is an independent project. It is not affiliated with Anthropic, the Italian Ministry of Culture, the Archivi di Stato, ISTAT, AgID or the Italian Army.
+Italian Genealogy Archive Navigator is an independent project. It is not affiliated with Anthropic, the Italian Ministry of Culture, the Archivi di Stato, ISTAT, AgID or the Italian Army.

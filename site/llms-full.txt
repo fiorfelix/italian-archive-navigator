@@ -1,4 +1,4 @@
-# Italian Archive Navigator
+# Italian Genealogy Archive Navigator
 
 > A free, read-only MCP connector for Claude for Italian family-history research. Given a place, a year and an event, it finds what the place was called and which comune it belonged to, which records exist (civil registration, parish registers, military records) and which office holds each copy today, the office's address and certified e-mail (PEC), drafts a request letter in Italian, and formats a citation. Published by fiorfelix.
 
@@ -31,7 +31,7 @@ On a phone? Adding is easiest on a computer: open claude.ai in any browser there
 [Open Claude's connector settings ↗](https://claude.ai/customize/connectors)
 
 1. Click **+ Add**, then **Add custom connector**.
-2. Name: `Italian Archive Navigator`. Paste the address in the URL field.
+2. Name: `Italian Genealogy Archive Navigator`. Paste the address in the URL field.
 3. Choose **No sign-in** (if asked), then **Add**. Done.
 
 Then, in a new chat, ask a question such as "Where is the 1880 birth record for Montefiore dell'Aso kept?". Add it once on the Claude website or desktop app and it also works in the Claude mobile apps. On Team and Enterprise plans, an Owner adds it under Organization settings, Connectors. No account is needed, and nothing is ever sent on your behalf.
@@ -128,7 +128,7 @@ Questions, wrong answers or a record rule that needs correcting: use the [contac
 
 Did the navigator help you find an ancestor's record, or the right office to write to? A short note is always welcome: [send a thank-you](https://archives.fiorfelix.com/contact?topic=thanks). If you like, tell us which comune or kind of record it helped with; it shows which parts are worth improving. Please leave out details of living people. Messages are never published without your permission.
 
-Italian Archive Navigator is an independent project. It is not affiliated with Anthropic, the Italian Ministry of Culture, the Archivi di Stato, ISTAT, AgID or the Italian Army.
+Italian Genealogy Archive Navigator is an independent project. It is not affiliated with Anthropic, the Italian Ministry of Culture, the Archivi di Stato, ISTAT, AgID or the Italian Army.
 
 ---
 
@@ -182,7 +182,7 @@ It depends on the state the place belonged to. Many areas had Napoleonic civil r
 
 ## Ask Claude
 
-With the Italian Archive Navigator connector in Claude, you can ask this for any place and year, and get the office's address and PEC and a request letter. [Add it to Claude](https://archives.fiorfelix.com/#add); it is free and needs no account.
+With the Italian Genealogy Archive Navigator connector in Claude, you can ask this for any place and year, and get the office's address and PEC and a request letter. [Add it to Claude](https://archives.fiorfelix.com/#add); it is free and needs no account.
 
 ## Sources
 
@@ -225,7 +225,7 @@ The Ministry of Defence publishes a table (*Guida matricolare*) of which office 
 
 ## Ask Claude
 
-With the Italian Archive Navigator connector in Claude, you can ask this for any place and year, and get the office's address and PEC and a request letter. [Add it to Claude](https://archives.fiorfelix.com/#add); it is free and needs no account.
+With the Italian Genealogy Archive Navigator connector in Claude, you can ask this for any place and year, and get the office's address and PEC and a request letter. [Add it to Claude](https://archives.fiorfelix.com/#add); it is free and needs no account.
 
 ## Sources
 
@@ -272,7 +272,7 @@ So a birth "in Corneto, province of Rome" in 1880 is today in the comune of Tarq
 
 ## Ask Claude
 
-With the Italian Archive Navigator connector in Claude, you can ask this for any place and year, and get the office's address and PEC and a request letter. [Add it to Claude](https://archives.fiorfelix.com/#add); it is free and needs no account.
+With the Italian Genealogy Archive Navigator connector in Claude, you can ask this for any place and year, and get the office's address and PEC and a request letter. [Add it to Claude](https://archives.fiorfelix.com/#add); it is free and needs no account.
 
 ## Sources
 
@@ -323,7 +323,7 @@ Records of living people, and recent records, are protected: the Comune decides 
 
 ## Ask Claude
 
-With the Italian Archive Navigator connector in Claude, you can ask this for any place and year, and get the office's address and PEC and a request letter. [Add it to Claude](https://archives.fiorfelix.com/#add); it is free and needs no account.
+With the Italian Genealogy Archive Navigator connector in Claude, you can ask this for any place and year, and get the office's address and PEC and a request letter. [Add it to Claude](https://archives.fiorfelix.com/#add); it is free and needs no account.
 
 ## Sources
 
@@ -343,7 +343,7 @@ Last updated: 24 November 2026
 
 Last updated: 10 December 2026
 
-This policy covers the Italian Archive Navigator MCP server at `https://archives-mcp.fiorfelix.com/mcp`, the Claude plugin that connects to it, and these information pages. The service is run by fiorfelix.
+This policy covers the Italian Genealogy Archive Navigator MCP server at `https://archives-mcp.fiorfelix.com/mcp`, the Claude plugin that connects to it, and these information pages. The service is run by fiorfelix.
 
 ## What the service is
 
@@ -422,7 +422,7 @@ Sei sul telefono? È più semplice aggiungerlo da un computer: apri claude.ai in
 [Apri le impostazioni dei connettori di Claude ↗](https://claude.ai/customize/connectors)
 
 1. Fai clic su **+** e scegli l'opzione per aggiungere un connettore personalizzato (*Add custom connector*).
-2. Nome: `Italian Archive Navigator`. Incolla l'indirizzo nel campo URL.
+2. Nome: `Italian Genealogy Archive Navigator`. Incolla l'indirizzo nel campo URL.
 3. Se richiesto, scegli l'opzione senza accesso (*No sign-in*), poi conferma.
 
 Poi, in una nuova chat, fai una domanda come "Dove si trova l'atto di nascita del 1880 di Montefiore dell'Aso?". Basta aggiungerlo una volta dal sito o dall'app desktop di Claude e funziona anche nelle app per telefono. Nei piani Team ed Enterprise lo aggiunge un amministratore (Owner) nelle impostazioni dell'organizzazione. Non serve alcun account e nulla viene mai inviato a tuo nome.
@@ -521,7 +521,7 @@ Domande, risposte sbagliate o una regola da correggere: usa il [modulo di contat
 
 Il navigatore ti ha aiutato a trovare l'atto di un antenato, o l'ufficio giusto a cui scrivere? Un breve messaggio fa sempre piacere: [invia un ringraziamento](https://archives.fiorfelix.com/it/contatti?topic=thanks). Se vuoi, indica per quale comune o tipo di atto ti è stato utile: aiuta a capire cosa migliorare. Non inserire dati di persone viventi. I messaggi non vengono mai pubblicati senza il tuo permesso.
 
-Italian Archive Navigator è un progetto indipendente. Non è collegato ad Anthropic, al Ministero della Cultura, agli Archivi di Stato, all'ISTAT, all'AgID o all'Esercito Italiano.
+Italian Genealogy Archive Navigator è un progetto indipendente. Non è collegato ad Anthropic, al Ministero della Cultura, agli Archivi di Stato, all'ISTAT, all'AgID o all'Esercito Italiano.
 
 ---
 
@@ -577,7 +577,7 @@ Una nascita "a Corneto, provincia di Roma" nel 1880 si trova quindi oggi nel com
 
 ## Chiedilo a Claude
 
-Con il connettore Italian Archive Navigator in Claude puoi chiederlo per qualsiasi luogo e anno, e ottenere indirizzo e PEC dell'ufficio e la lettera di richiesta. [Aggiungilo a Claude](https://archives.fiorfelix.com/it/#aggiungi): è gratuito e non serve un account.
+Con il connettore Italian Genealogy Archive Navigator in Claude puoi chiederlo per qualsiasi luogo e anno, e ottenere indirizzo e PEC dell'ufficio e la lettera di richiesta. [Aggiungilo a Claude](https://archives.fiorfelix.com/it/#aggiungi): è gratuito e non serve un account.
 
 ## Fonti
 
@@ -622,7 +622,7 @@ Dipende dallo stato a cui apparteneva il luogo. Molte zone ebbero lo stato civil
 
 ## Chiedilo a Claude
 
-Con il connettore Italian Archive Navigator in Claude puoi chiederlo per qualsiasi luogo e anno, e ottenere indirizzo e PEC dell'ufficio e la lettera di richiesta. [Aggiungilo a Claude](https://archives.fiorfelix.com/it/#aggiungi): è gratuito e non serve un account.
+Con il connettore Italian Genealogy Archive Navigator in Claude puoi chiederlo per qualsiasi luogo e anno, e ottenere indirizzo e PEC dell'ufficio e la lettera di richiesta. [Aggiungilo a Claude](https://archives.fiorfelix.com/it/#aggiungi): è gratuito e non serve un account.
 
 ## Fonti
 
@@ -665,7 +665,7 @@ Il Ministero della Difesa pubblica una tabella (*Guida matricolare*) con l'uffic
 
 ## Chiedilo a Claude
 
-Con il connettore Italian Archive Navigator in Claude puoi chiederlo per qualsiasi luogo e anno, e ottenere indirizzo e PEC dell'ufficio e la lettera di richiesta. [Aggiungilo a Claude](https://archives.fiorfelix.com/it/#aggiungi): è gratuito e non serve un account.
+Con il connettore Italian Genealogy Archive Navigator in Claude puoi chiederlo per qualsiasi luogo e anno, e ottenere indirizzo e PEC dell'ufficio e la lettera di richiesta. [Aggiungilo a Claude](https://archives.fiorfelix.com/it/#aggiungi): è gratuito e non serve un account.
 
 ## Fonti
 
@@ -716,7 +716,7 @@ Gli atti recenti e quelli di persone viventi sono protetti: il Comune decide cos
 
 ## Chiedilo a Claude
 
-Con il connettore Italian Archive Navigator in Claude puoi chiederlo per qualsiasi luogo e anno, e ottenere indirizzo e PEC dell'ufficio e la lettera di richiesta. [Aggiungilo a Claude](https://archives.fiorfelix.com/it/#aggiungi): è gratuito e non serve un account.
+Con il connettore Italian Genealogy Archive Navigator in Claude puoi chiederlo per qualsiasi luogo e anno, e ottenere indirizzo e PEC dell'ufficio e la lettera di richiesta. [Aggiungilo a Claude](https://archives.fiorfelix.com/it/#aggiungi): è gratuito e non serve un account.
 
 ## Fonti
 
@@ -738,7 +738,7 @@ Ultimo aggiornamento: 10 dicembre 2026
 
 Questa è una traduzione della [versione inglese](https://archives.fiorfelix.com/privacy). In caso di differenze fa fede la versione inglese.
 
-Questa informativa riguarda il server MCP Italian Archive Navigator all'indirizzo `https://archives-mcp.fiorfelix.com/mcp`, il plugin per Claude che vi si collega e queste pagine informative. Il servizio è gestito da fiorfelix.
+Questa informativa riguarda il server MCP Italian Genealogy Archive Navigator all'indirizzo `https://archives-mcp.fiorfelix.com/mcp`, il plugin per Claude che vi si collega e queste pagine informative. Il servizio è gestito da fiorfelix.
 
 ## Cos'è il servizio
 

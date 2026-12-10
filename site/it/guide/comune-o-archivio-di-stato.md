@@ -1,9 +1,9 @@
 ---
-title: "Atti di stato civile: Comune o Archivio di Stato? · Italian Archive Navigator"
+title: "Atti di stato civile: Comune o Archivio di Stato? · Italian Genealogy Archive Navigator"
 description: "Perché gli atti di nascita, matrimonio e morte esistono in due originali, quale conserva il Comune, quale l'Archivio di Stato, e dove cercare prima del 1866."
 url: https://archives.fiorfelix.com/it/guide/comune-o-archivio-di-stato
 language: it
-updated: 2026-11-24
+updated: 2026-12-10
 ---
 
 [Tutte le guide](https://archives.fiorfelix.com/it/guide)
@@ -37,7 +37,7 @@ Dipende dallo stato a cui apparteneva il luogo. Molte zone ebbero lo stato civil
 
 ## Chiedilo a Claude
 
-Con il connettore Italian Archive Navigator in Claude puoi chiederlo per qualsiasi luogo e anno, e ottenere indirizzo e PEC dell'ufficio e la lettera di richiesta. [Aggiungilo a Claude](https://archives.fiorfelix.com/it/#aggiungi): è gratuito e non serve un account.
+Con il connettore Italian Genealogy Archive Navigator in Claude puoi chiederlo per qualsiasi luogo e anno, e ottenere indirizzo e PEC dell'ufficio e la lettera di richiesta. [Aggiungilo a Claude](https://archives.fiorfelix.com/it/#aggiungi): è gratuito e non serve un account.
 
 ## Fonti
 

@@ -1,9 +1,9 @@
 ---
-title: "How to request an Italian ancestor's birth record · Italian Archive Navigator"
+title: "How to request an Italian ancestor's birth record · Italian Genealogy Archive Navigator"
 description: "Who to write to, what to include, and which kind of copy to ask for (certificate, extract or full copy) when requesting a birth, marriage or death record from Italy."
 url: https://archives.fiorfelix.com/guides/request-italian-birth-record
 language: en
-updated: 2026-11-24
+updated: 2026-12-10
 ---
 
 [All guides](https://archives.fiorfelix.com/guides)
@@ -43,7 +43,7 @@ Records of living people, and recent records, are protected: the Comune decides 
 
 ## Ask Claude
 
-With the Italian Archive Navigator connector in Claude, you can ask this for any place and year, and get the office's address and PEC and a request letter. [Add it to Claude](https://archives.fiorfelix.com/#add); it is free and needs no account.
+With the Italian Genealogy Archive Navigator connector in Claude, you can ask this for any place and year, and get the office's address and PEC and a request letter. [Add it to Claude](https://archives.fiorfelix.com/#add); it is free and needs no account.
 
 ## Sources
 

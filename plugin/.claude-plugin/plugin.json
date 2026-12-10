@@ -1,12 +1,23 @@
 {
   "name": "italian-archive-navigator",
-  "displayName": "Italian Archive Navigator",
+  "displayName": "Italian Genealogy Archive Navigator",
   "version": "0.1.0",
-  "description": "Italian family-history research: find what a place was called and which comune it belonged to, which civil, parish and military records exist for a year and who holds them today, and draft the request letter in Italian. Read-only; letters are returned for you to send.",
+  "description": "Italian genealogy and family history: find where an Italian ancestor's birth, marriage, death or military record is kept (Portale Antenati, State Archives, parish registers) and build a family tree. Genealogia italiana: trova dove sono conservati gli atti di nascita, matrimonio e morte e i fogli matricolari dei tuoi antenati (Portale Antenati, Archivi di Stato, registri parrocchiali) e costruisci l'albero genealogico.",
   "author": {
     "name": "fiorfelix"
   },
-  "keywords": ["genealogy", "italy", "archives", "family-history", "civil-registration"],
+  "keywords": [
+    "genealogy",
+    "italian-genealogy",
+    "ancestry",
+    "family-history",
+    "family-tree",
+    "italy",
+    "archives",
+    "civil-registration",
+    "antenati",
+    "genealogia"
+  ],
   "license": "MIT",
   "homepage": "https://archives.fiorfelix.com",
   "repository": "https://github.com/fiorfelix/italian-archive-navigator",

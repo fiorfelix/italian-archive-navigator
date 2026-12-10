@@ -28,18 +28,18 @@ rossi-family/
 
 ## sources.csv columns
 
-| Column         | Content                                                                     |
-| -------------- | --------------------------------------------------------------------------- |
-| `source_id`    | short id, e.g. `montefiore-1880-nati`                                       |
-| `archive`      | holder, e.g. `Archivio di Stato di …` or `Comune di …`                      |
-| `fonds_series` | e.g. `Stato civile italiano, Nati`                                          |
-| `comune`       | comune of the register                                                      |
-| `year`         | year or range                                                               |
-| `location`     | where the source is in its own viewer or catalogue, if any                  |
-| `obtained`     | `user_saved`, `photograph`, `office_copy`, `other`                          |
-| `obtained_on`  | date (yyyy-mm-dd)                                                           |
-| `files`        | file names or folder                                                        |
-| `notes`        | anything else (missing pages, poor quality)                                 |
+| Column         | Content                                                    |
+| -------------- | ---------------------------------------------------------- |
+| `source_id`    | short id, e.g. `montefiore-1880-nati`                      |
+| `archive`      | holder, e.g. `Archivio di Stato di …` or `Comune di …`     |
+| `fonds_series` | e.g. `Stato civile italiano, Nati`                         |
+| `comune`       | comune of the register                                     |
+| `year`         | year or range                                              |
+| `location`     | where the source is in its own viewer or catalogue, if any |
+| `obtained`     | `user_saved`, `photograph`, `office_copy`, `other`         |
+| `obtained_on`  | date (yyyy-mm-dd)                                          |
+| `files`        | file names or folder                                       |
+| `notes`        | anything else (missing pages, poor quality)                |
 
 ## acts.csv columns
 

@@ -10,22 +10,41 @@ import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const ROOT = join(import.meta.dirname, '..', 'plugin');
-const LINK_FIELDS = new Set(['homepage', 'repository', 'documentationUrl', 'supportUrl', 'privacyPolicyUrl', 'url']);
+const LINK_FIELDS = new Set([
+  'homepage',
+  'repository',
+  'documentationUrl',
+  'supportUrl',
+  'privacyPolicyUrl',
+  'url',
+]);
 
 const ADDRESS: [string, RegExp][] = [
   ['web address', /https?:\/\/|\bwww\./i],
-  ['domain', /\b[a-z0-9-]+(\.[a-z0-9-]+)*\.(it|com|org|net|gov|edu|io|eu|info|app|dev|ai|be|de|fr|uk|ch|va)\b/i],
+  [
+    'domain',
+    /\b[a-z0-9-]+(\.[a-z0-9-]+)*\.(it|com|org|net|gov|edu|io|eu|info|app|dev|ai|be|de|fr|uk|ch|va)\b/i,
+  ],
   ['email address', /[\w.+-]+@[\w-]+\.[\w.-]+/],
 ];
 const COMMAND: [string, RegExp][] = [
   ['download wording', /\bdownload/i],
   ['link wording', /\blinks?\b|\blinked\b/i],
   ['install wording', /\binstall/i],
-  ['package manager or shell tool', /\b(npm|npx|pnpm|yarn|bunx|pip|pipx|uvx|brew|apt|apt-get|curl|wget|sudo|chmod|bash|powershell)\b/i],
+  [
+    'package manager or shell tool',
+    /\b(npm|npx|pnpm|yarn|bunx|pip|pipx|uvx|brew|apt|apt-get|curl|wget|sudo|chmod|bash|powershell)\b/i,
+  ],
   ['git command', /\bgit (clone|pull|push|checkout)\b/i],
   ['variable', /\$[A-Za-z_]{2,}|\$\{/],
-  ['settings or credentials file', /\.mcp\.json|settings(\.local)?\.json|\.env\b|\bcredentials?\b|\bsettings?\b|\btokens?\b|api key/i],
-  ['hook or agent name', /\bhooks?\b|SessionStart|PreToolUse|PostToolUse|UserPromptSubmit|\bagents?\b|CLAUDE\.md|AGENTS\.md/i],
+  [
+    'settings or credentials file',
+    /\.mcp\.json|settings(\.local)?\.json|\.env\b|\bcredentials?\b|\bsettings?\b|\btokens?\b|api key/i,
+  ],
+  [
+    'hook or agent name',
+    /\bhooks?\b|SessionStart|PreToolUse|PostToolUse|UserPromptSubmit|\bagents?\b|CLAUDE\.md|AGENTS\.md/i,
+  ],
   ['script or shell wording', /\bscripts?\b|\bshell\b|\bterminal\b|command line/i],
   ['command-line option', /(^|\s)--[a-z][a-z-]+/i],
   ['option reference', /user_config/i],
@@ -37,7 +56,8 @@ const COMMAND: [string, RegExp][] = [
 
 // A file name whose extension is also an internet domain ending (".md" is Moldova) can read as
 // a bare domain to the directory's check. Only the plugin's own file names are allowed.
-const DOMAIN_LIKE = /\b[\w<>-]+(\.[\w<>-]+)*\.([a-z]{2}|com|net|org|gov|edu|int|zip|mov|app|dev|biz|xyz|top|info|site|online)\b/gi;
+const DOMAIN_LIKE =
+  /\b[\w<>-]+(\.[\w<>-]+)*\.([a-z]{2}|com|net|org|gov|edu|int|zip|mov|app|dev|biz|xyz|top|info|site|online)\b/gi;
 
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -50,7 +70,8 @@ function files(dir: string): string[] {
 function jsonStrings(value: unknown, key = ''): string[] {
   if (typeof value === 'string') return LINK_FIELDS.has(key) ? [] : [value];
   if (Array.isArray(value)) return value.flatMap((v) => jsonStrings(v, key));
-  if (value && typeof value === 'object') return Object.entries(value).flatMap(([k, v]) => jsonStrings(v, k));
+  if (value && typeof value === 'object')
+    return Object.entries(value).flatMap(([k, v]) => jsonStrings(v, k));
   return [];
 }
 
@@ -68,14 +89,16 @@ function findings(path: string): string[] {
     if (!lenient) {
       for (const m of line.replace(/https?:\/\/\S+/g, '').matchAll(DOMAIN_LIKE)) {
         const name = m[0].split('/').pop() ?? '';
-        if (!own.has(name) && !/^(e\.g|i\.e)$/i.test(m[0])) out.push(`${rel}:${i + 1} domain-like name: ${m[0]}`);
+        if (!own.has(name) && !/^(e\.g|i\.e)$/i.test(m[0]))
+          out.push(`${rel}:${i + 1} domain-like name: ${m[0]}`);
       }
     }
     for (const [label, re] of rules) {
       // In the README, a web address may itself contain words such as "contact"; check the
       // line with addresses removed so only the surrounding words count.
       const probe = lenient ? line.replace(/https?:\/\/\S+/g, '') : line;
-      if (re.test(probe)) out.push(`${rel}:${isJson ? '' : i + 1} ${label}: ${line.trim().slice(0, 100)}`);
+      if (re.test(probe))
+        out.push(`${rel}:${isJson ? '' : i + 1} ${label}: ${line.trim().slice(0, 100)}`);
     }
   });
   return out;
@@ -97,8 +120,12 @@ describe('plugin folder passes the directory text policy', () => {
   });
 
   it('keeps every file under the size limit and has a long enough README', () => {
-    for (const p of files(ROOT)) expect(statSync(p).size, relative(ROOT, p)).toBeLessThan(256 * 1024);
-    const words = readFileSync(join(ROOT, 'README.md'), 'utf8').replace(/```[\s\S]*?```/g, '').split(/\s+/).filter(Boolean);
+    for (const p of files(ROOT))
+      expect(statSync(p).size, relative(ROOT, p)).toBeLessThan(256 * 1024);
+    const words = readFileSync(join(ROOT, 'README.md'), 'utf8')
+      .replace(/```[\s\S]*?```/g, '')
+      .split(/\s+/)
+      .filter(Boolean);
     expect(words.length).toBeGreaterThanOrEqual(40);
   });
 });

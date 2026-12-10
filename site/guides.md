@@ -1,9 +1,9 @@
 ---
-title: "Guides to Italian genealogy records · Italian Archive Navigator"
+title: "Guides to Italian genealogy records · Italian Genealogy Archive Navigator"
 description: "Short guides with official sources: where Italian civil records are kept, how to request a copy, renamed towns, and military service records."
 url: https://archives.fiorfelix.com/guides
 language: en
-updated: 2026-11-24
+updated: 2026-12-10
 ---
 
 # Guides to Italian family-history records

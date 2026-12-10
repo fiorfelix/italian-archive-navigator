@@ -6,14 +6,14 @@ follow the source.
 All the main sources of Italian civil, parish and military register images are used by hand:
 the user views the pages and saves copies with the source's own tools, within its terms.
 
-| Source                                   | Holds                                                 | How the user gets pages                                    |
-| ---------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------- |
-| Portale Antenati (Ministry of Culture)   | State Archives' civil registers, some military lists  | Sign in to the portal's user area and save from its viewer |
-| FamilySearch                             | Italian civil and parish registers                    | Sign in and save from its viewer, for personal use         |
-| State Archives' own sites                | Inventories, some digitised series                    | View online, or ask the archive for copies                 |
-| Diocesan and parish archives             | Parish registers                                      | Ask the archive; often viewing only                        |
-| Kirchenbücher Südtirol                   | Bozen-Brixen parish registers 1565–1923               | View online; ask the diocese for copies                    |
-| Opera di Santa Maria del Fiore, Florence | Florence baptisms 1450–1900                           | View online; ask the Opera for copies                      |
+| Source                                   | Holds                                                | How the user gets pages                                    |
+| ---------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------- |
+| Portale Antenati (Ministry of Culture)   | State Archives' civil registers, some military lists | Sign in to the portal's user area and save from its viewer |
+| FamilySearch                             | Italian civil and parish registers                   | Sign in and save from its viewer, for personal use         |
+| State Archives' own sites                | Inventories, some digitised series                   | View online, or ask the archive for copies                 |
+| Diocesan and parish archives             | Parish registers                                     | Ask the archive; often viewing only                        |
+| Kirchenbücher Südtirol                   | Bozen-Brixen parish registers 1565–1923              | View online; ask the diocese for copies                    |
+| Opera di Santa Maria del Fiore, Florence | Florence baptisms 1450–1900                          | View online; ask the Opera for copies                      |
 
 ## Portale Antenati
 

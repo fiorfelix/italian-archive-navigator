@@ -1,6 +1,6 @@
 # systemd user timer: daily, early morning; a missed run is done at the next boot.
 [Unit]
-Description=Daily update of the Italian Archive Navigator server
+Description=Daily update of the Italian Genealogy Archive Navigator server
 
 [Timer]
 OnCalendar=*-*-* 04:20

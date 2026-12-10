@@ -1,8 +1,8 @@
 # Privacy policy
 
-Italian Archive Navigator · Last updated: 10 December 2026
+Italian Genealogy Archive Navigator · Last updated: 10 December 2026
 
-This policy covers the Italian Archive Navigator MCP server at
+This policy covers the Italian Genealogy Archive Navigator MCP server at
 `https://archives-mcp.fiorfelix.com/mcp`, the Claude plugin that connects to it, and the
 information pages at `archives.fiorfelix.com`. The service is run by fiorfelix.
 
