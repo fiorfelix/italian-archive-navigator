@@ -146,14 +146,29 @@ const block = (lines: (string | null | undefined)[]) => lines.filter(Boolean).jo
 const agree = (stem: string, sex: 'M' | 'F' | undefined) =>
   sex === 'M' ? `${stem}o` : sex === 'F' ? `${stem}a` : `${stem}o/a`;
 /** "il 5 marzo 1880", or "nel 1880" for a year alone. */
-const onDate = (d: string | undefined) =>
-  d && (/^\d{4}$/.test(d) ? `nel ${d}` : `il ${italianDate(d)}`);
+const onDate = (d: string | undefined) => d && (/^\d{4}$/.test(d) ? `nel ${d}` : ilDate(d));
+
+/** "il 5 marzo 1880", "l’8 marzo 1880", "l’11 marzo 1891" (elision before 8 and 11). */
+export const ilDate = (d: string) => {
+  const it = italianDate(d) ?? d;
+  return /^(8|11)\b/.test(it) ? `l’${it}` : `il ${it}`;
+};
 
 /** "del 5 marzo 1880", "dell’11 marzo 1891" (elision before 8 and 11). */
 export const delDate = (d: string) => {
   const it = italianDate(d) ?? d;
   return /^(8|11)\b/.test(it) ? `dell’${it}` : `del ${it}`;
 };
+
+/** "All’Archivio di Stato di …", "Alla Soprintendenza …", "Allo Stato …", "Al Comando …". */
+const toOffice = (name: string) =>
+  /^[aeiou]/i.test(name)
+    ? `All’${name}`
+    : /^(soprintendenza|direzione|sezione|biblioteca|curia|diocesi|parrocchia)\b/i.test(name)
+      ? `Alla ${name}`
+      : /^(z|s[^aeiou]|gn|ps|x)/i.test(name)
+        ? `Allo ${name}`
+        : `Al ${name}`;
 
 /** "a Roma", "ad Arezzo" (euphonic d before a). */
 const at = (place: string | undefined) =>
@@ -270,11 +285,14 @@ export function draftRequestLetter(
   // "Corneto (oggi Tarquinia)" for a former name; "Civita, comune di Bagnoregio"
   // for a frazione or locality.
   const isPart = /\((frazione|locality|historical_alias)\)/.test(contact.resolved_from ?? '');
-  const comuneAtto = !contact.resolved_from
-    ? comuneToday
-    : isPart
-      ? `${input.comune}, comune di ${comuneToday}`
-      : `${input.comune} (oggi ${comuneToday})`;
+  // The name as recorded ("Corneto"), not as typed ("corneto", "Venice").
+  const asked = contact.matched_name ?? input.comune;
+  const comuneAtto =
+    !contact.resolved_from || asked === comuneToday
+      ? comuneToday
+      : isPart
+        ? `${asked}, comune di ${comuneToday}`
+        : `${asked} (oggi ${comuneToday})`;
   notes.push(...((contact as { also_means?: string[] }).also_means ?? []));
   const mail = (c: Contact | undefined) =>
     c?.pec?.[0] ? `PEC: ${c.pec[0]}` : c?.email?.[0] ? `E-mail: ${c.email[0]}` : undefined;
@@ -283,7 +301,7 @@ export function draftRequestLetter(
   if (input.request_type === 'parrocchia_ricerca') {
     recipient = block([
       'Al Reverendo Parroco',
-      `Parrocchia ${input.parish?.name ?? '[DA COMPLETARE: nome della parrocchia]'}`,
+      `Parrocchia ${input.parish?.name?.replace(/^parrocchia\s+/i, '') ?? '[DA COMPLETARE: nome della parrocchia]'}`,
       comuneAtto,
     ]);
     notes.push(
@@ -329,13 +347,19 @@ export function draftRequestLetter(
         ? /^comune\b/i.test(first.name)
           ? `Al ${first.name}`
           : `Al Comune di ${comuneToday}`
-        : `All’${first.name}`,
+        : toOffice(first.name),
       officeType === 'stato_civile' ? 'Ufficio di stato civile' : null,
       first.address,
       mail(first) ?? null,
     ]);
   } else {
     recipient = `[DA COMPLETARE: ${LABELS.destinatario}]`;
+  }
+  // An archive of an earlier province, or none in the region (Valle d'Aosta): say so.
+  if (officeType === 'archivio_di_stato') {
+    if (first?.note) notes.push(first.note);
+    const dn = (contact.directory as { note?: string } | undefined)?.note;
+    if (dn) notes.push(dn);
   }
 
   const req = input.requester ?? {};
@@ -389,9 +413,10 @@ export function draftRequestLetter(
           ? 'La sottoscritta'
           : 'Il/La sottoscritto/a',
     relazione: req.relationship,
+    grato: agree('grat', req.sex),
     persona: fullName(person),
     grado_persona: input.military?.rank
-      ? `${/^[aeiou]/i.test(input.military.rank) ? 'dell’' : 'del '}${input.military.rank} ${fullName(person) ?? ''}`.trim()
+      ? `${/^[aeiou]/i.test(input.military.rank) ? 'dell’' : /^(z|s[^aeiou]|gn|ps|x)/i.test(input.military.rank) ? 'dello ' : 'del '}${input.military.rank} ${fullName(person) ?? ''}`.trim()
       : `di ${fullName(person) ?? `[DA COMPLETARE: ${LABELS.persona}]`}`,
     intestazione_dati:
       militaryDoc === 'dello stato di servizio' ? 'Dati dell’ufficiale' : 'Dati del militare',

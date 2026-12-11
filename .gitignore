@@ -16,3 +16,4 @@ notes/
 research/
 # Cloudflare Tunnel token for the self-hosted server: never committed
 deploy/homeserver/tunnel.env
+.vitest/

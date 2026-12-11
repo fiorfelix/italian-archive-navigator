@@ -10,7 +10,7 @@ Oggetto: richiesta {{documento_militare}} {{grado_persona}} (classe {{classe}}),
 {{/dettagli}}
 {{#clausola_decesso}}{{clausola_decesso}}
 
-{{/clausola_decesso}}Se la documentazione fosse conservata presso un altro ufficio o archivio, vi prego di indicarmelo. Chiedo cortesemente l'indicazione di eventuali costi e l'invio in formato PDF a questo indirizzo e-mail.
+{{/clausola_decesso}}Se la documentazione fosse conservata presso un altro ufficio o archivio, vi prego di indicarmelo. Chiedo cortesemente l'indicazione di eventuali costi e l'invio in formato PDF per posta elettronica.
 
 Allego copia del mio documento d'identità{{#allega_modulo}} e il modello di istanza per i privati previsto dall'ufficio, compilato e firmato{{/allega_modulo}}.
 

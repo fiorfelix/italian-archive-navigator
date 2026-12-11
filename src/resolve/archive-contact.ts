@@ -58,7 +58,7 @@ export function findArchiveContact(
   store: Store,
   input: { comune: string; province?: string | undefined; office_type: OfficeType },
 ) {
-  const { comune, resolved_from, also_means } = resolveComuneInput(store, input);
+  const { comune, resolved_from, also_means, matched_name } = resolveComuneInput(store, input);
   const contacts: Record<string, unknown>[] = [];
   const notes: string[] = [];
   let directory: Record<string, unknown> | undefined;
@@ -208,7 +208,7 @@ export function findArchiveContact(
     }
   }
 
-  return {
+  const result = {
     comune: {
       istat_code: comune.istat_code,
       name: comune.name,
@@ -228,4 +228,7 @@ export function findArchiveContact(
       attribution: 'Contains IndicePA (AgID) and ISTAT data, licensed under CC BY 4.0.',
     },
   };
+  // For the letter only: the name as recorded. Not part of the tool's output.
+  Object.defineProperty(result, 'matched_name', { value: matched_name, enumerable: false });
+  return result as typeof result & { matched_name?: string };
 }

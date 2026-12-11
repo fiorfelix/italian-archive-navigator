@@ -49,6 +49,19 @@ describe('all tools over MCP', () => {
     expect((r.structuredContent as { letter_it: string }).letter_it).toMatch(/ROSSI Giuseppe/);
   });
 
+  it('rejects a mistyped field name instead of dropping it', async () => {
+    const r = await client.callTool({
+      name: 'draft_request_letter',
+      arguments: {
+        request_type: 'comune_copia_integrale',
+        comune: 'Tarquinia',
+        person: { given_name: 'Giuseppe', surname: 'Rossi' },
+      },
+    });
+    expect(r.isError).toBe(true);
+    expect(JSON.stringify(r.content)).toContain('given_name');
+  });
+
   it('accepts act numbers sent as numbers', async () => {
     const r = await client.callTool({
       name: 'cite_source',

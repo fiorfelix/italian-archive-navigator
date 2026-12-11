@@ -300,7 +300,59 @@ function provinceMatches(store: Store, wanted: string, today: CurrentRef[], even
       if (n) names.add(n);
     }
   }
-  return [...names].some((n) => normalizeName(n) === w);
+  const wanted2 = OLD_PROVINCE_ABBR[w] ?? w;
+  return [...names].some((n) => {
+    const k = normalizeName(n);
+    // "Pesaro" also means "Pesaro e Urbino"; two-letter codes must match exactly.
+    return k === wanted2 || (wanted2.length >= 4 && k.startsWith(`${wanted2} `));
+  });
+}
+
+/** Province abbreviations no longer in use, mapped to today's. */
+const OLD_PROVINCE_ABBR: Record<string, string> = { ps: 'pu', fo: 'fc' };
+
+/**
+ * Names people commonly type that are not the official Italian name: English exonyms and
+ * everyday short forms. Keys are normalised; values are the ISTAT name.
+ */
+const COMMON_NAMES: Record<string, string> = {
+  venice: 'Venezia',
+  naples: 'Napoli',
+  florence: 'Firenze',
+  milan: 'Milano',
+  turin: 'Torino',
+  genoa: 'Genova',
+  padua: 'Padova',
+  mantua: 'Mantova',
+  rome: 'Roma',
+  leghorn: 'Livorno',
+  syracuse: 'Siracusa',
+  'reggio emilia': "Reggio nell'Emilia",
+  'reggio calabria': 'Reggio di Calabria',
+};
+
+/** The official name for a common or English name, or undefined. */
+export function commonNameOf(name: string): string | undefined {
+  return COMMON_NAMES[normalizeName(name)];
+}
+
+/** "S. Angelo" → "San Angelo", "Santa Angelo", "Santo Angelo", "Sant Angelo" (and SS. → Santi…). */
+function saintExpansions(name: string): string[] {
+  const tokens = normalizeName(name).split(' ');
+  const i = tokens.findIndex((t) => t === 's' || t === 'ss');
+  if (i < 0 || tokens.length < 2) return [];
+  const forms = tokens[i] === 's' ? ['san', 'santa', 'santo', 'sant'] : ['santi', 'santissima'];
+  return forms.map((f) => [...tokens.slice(0, i), f, ...tokens.slice(i + 1)].join(' '));
+}
+
+function dedupeHits(hits: NameHit[]): NameHit[] {
+  const seen = new Set<string>();
+  return hits.filter((h) => {
+    const k = `${h.kind}|${h.name}|${h.ref}|${h.ref_date}`;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
 }
 
 type Tier = { hits: NameHit[]; quality: string };
@@ -316,9 +368,11 @@ type LazyTier = () => Tier | null;
  * earlier tier fits.
  */
 function hitTiers(store: Store, name: string): (Tier | LazyTier)[] {
-  const exact = store.findNamesByNorm(normalizeName(name));
+  // An abbreviated saint ("S. Angelo in Vado") is searched under each full form.
+  const forms = [name, ...saintExpansions(name)];
+  const exact = dedupeHits(forms.flatMap((f) => store.findNamesByNorm(normalizeName(f))));
   const v = variantKey(name);
-  const variant = store.findNamesByVariant(v);
+  const variant = dedupeHits(forms.flatMap((f) => store.findNamesByVariant(variantKey(f))));
   const tiers: (Tier | LazyTier)[] = [];
   if (exact.length) tiers.push({ hits: exact, quality: 'exact' });
   const variantComuni = variant.filter(
@@ -383,7 +437,17 @@ function localityEntries(
   return out;
 }
 
-export function resolveComuneHistory(store: Store, input: ResolveInput) {
+export function resolveComuneHistory(store: Store, asked: ResolveInput) {
+  const official = commonNameOf(asked.name);
+  const input = official ? { ...asked, name: official } : asked;
+  const result = resolveTiers(store, input);
+  if (official) {
+    result.notes.unshift(`"${asked.name}" understood as ${official}, its official Italian name.`);
+  }
+  return result;
+}
+
+function resolveTiers(store: Store, input: ResolveInput) {
   const tiers = hitTiers(store, input.name);
   let first: ReturnType<typeof resolveWith> | undefined;
   for (const [i, entry] of tiers.entries()) {

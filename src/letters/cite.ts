@@ -1,4 +1,4 @@
-import { italianDate } from './draft.js';
+import { ilDate } from './draft.js';
 
 export const EVIDENCE_LABELS = [
   'VERIFIED',
@@ -75,7 +75,7 @@ export function citeSource(input: CiteInput) {
   let citation = parts.join(', ').replace(/, \(/, ' (');
   if (input.url) {
     citation += `, ${input.url}`;
-    citation += input.accessed ? ` (consultato il ${italianDate(input.accessed)})` : '';
+    citation += input.accessed ? ` (consultato ${ilDate(input.accessed)})` : '';
   }
   citation += '.';
 

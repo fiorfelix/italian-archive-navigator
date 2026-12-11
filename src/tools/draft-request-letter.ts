@@ -10,7 +10,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 const name = nameText(120);
 /** Identifiers such as act or matricola numbers: clients may send them as numbers or text. */
 const identifier = z.union([z.string().trim().max(40), z.number().int().nonnegative()]);
-const person = z.object({
+const person = z.strictObject({
   given_names: name.optional(),
   surname: name.optional(),
   father: name.optional(),
@@ -24,7 +24,7 @@ const person = z.object({
 });
 const isoOrYear = pastDate();
 
-export const letterInput = z.object({
+export const letterInput = z.strictObject({
   request_type: z
     .enum(REQUEST_TYPES)
     .describe(
@@ -45,22 +45,22 @@ export const letterInput = z.object({
     ),
   person: person.describe('The person the record is about.'),
   event: z
-    .object({
+    .strictObject({
       type: z.enum(['birth', 'marriage', 'death']).optional(),
       date: isoOrYear.optional(),
       year: z.number().int().min(1500).max(CURRENT_YEAR).optional(),
       place: name.optional(),
     })
     .optional(),
-  parents: z.object({ father: name.optional(), mother: name.optional() }).optional(),
+  parents: z.strictObject({ father: name.optional(), mother: name.optional() }).optional(),
   spouse: z.union([name, person]).optional().describe('Spouse: a name, or details like person.'),
   act: z
-    .object({
+    .strictObject({
       number: identifier.optional(),
       year: z.number().int().min(1500).max(CURRENT_YEAR).optional(),
       series: nameText(120).optional(),
       banns: z
-        .object({ number: identifier.optional(), date: isoOrYear.optional() })
+        .strictObject({ number: identifier.optional(), date: isoOrYear.optional() })
         .optional()
         .describe('Marriage banns (pubblicazioni) linked to the act.'),
       supporting_papers: z
@@ -72,7 +72,7 @@ export const letterInput = z.object({
     })
     .optional(),
   military: z
-    .object({
+    .strictObject({
       birth_date: isoOrYear.optional(),
       birth_class: z.number().int().min(1800).max(CURRENT_YEAR).optional(),
       birth_place: name.optional(),
@@ -83,14 +83,14 @@ export const letterInput = z.object({
       rank: nameText(60).optional(),
     })
     .optional(),
-  parish: z.object({ name: name.optional() }).optional(),
+  parish: z.strictObject({ name: name.optional() }).optional(),
   details: z
     .array(nameText(300))
     .max(8)
     .optional()
     .describe('Further known facts, one line each (e.g. a note in a register).'),
   requester: z
-    .object({
+    .strictObject({
       name: name.optional(),
       relationship: nameText(60).optional(),
       contact: z

@@ -356,7 +356,15 @@ describe('which_records_exist (fixture database)', () => {
       ).toBe(true);
     });
     it('military: the year is the birth class', () => {
-      expect(run({ comune: 'Viterbo', year: 1945, event: 'military' }).routed_to_comune).toBe(true);
+      // Recent classes are with the Army documentation office, not the civil registry office.
+      const recent = run({ comune: 'Viterbo', year: 1945, event: 'military' }) as unknown as {
+        routed_to_comune: boolean;
+        access_note: string;
+        holders: { office_type: string }[];
+      };
+      expect(recent.routed_to_comune).toBe(false);
+      expect(recent.access_note).toContain('living person');
+      expect(recent.holders.map((h) => h.office_type)).toEqual(['ufficio_documentale_militare']);
       expect(run({ comune: 'Viterbo', year: 1900, event: 'military' }).routed_to_comune).toBe(
         false,
       );

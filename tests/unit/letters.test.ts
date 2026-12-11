@@ -236,6 +236,66 @@ describe('draft_request_letter', () => {
   });
 });
 
+describe('letter wording', () => {
+  it('elides the article before 8 and 11', () => {
+    const r = draft({
+      request_type: 'militare_foglio_matricolare',
+      person: { given_names: 'Giuseppe', surname: 'Rossi', sex: 'M', birth_date: '1890-03-08' },
+      military: { birth_class: 1890 },
+    });
+    expect(r.letter_it).toContain('nato l’8 marzo 1890');
+    expect(
+      citeSource({
+        archive: 'Archivio di Stato di Viterbo',
+        url: 'https://example.org/a',
+        accessed: '2026-11-11',
+        seen_as: 'index_entry',
+      }).citation,
+    ).toContain('(consultato l’11 novembre 2026)');
+  });
+  it('agrees "grato" with the sender', () => {
+    const letter = (sex?: 'M' | 'F') =>
+      draft({
+        request_type: 'parrocchia_ricerca',
+        event: { type: 'marriage', year: 1840 },
+        requester: { ...requester, ...(sex ? { sex } : {}) },
+      }).letter_it;
+    expect(letter('F')).toContain('Le sarei grata');
+    expect(letter('M')).toContain('Le sarei grato di');
+    expect(letter()).toContain('Le sarei grato/a');
+  });
+  it('does not refer to an e-mail address the letter may not contain', () => {
+    const r = draft({
+      request_type: 'comune_copia_integrale',
+      event: { type: 'birth', year: 1880 },
+    });
+    expect(r.letter_it).not.toContain('questo indirizzo e-mail');
+    expect(r.letter_it).toContain('per posta elettronica');
+  });
+  it('does not repeat "Parrocchia", and uses "dello" before z', () => {
+    const p = draft({
+      request_type: 'parrocchia_ricerca',
+      parish: { name: 'Parrocchia di San Giovanni' },
+    });
+    expect(p.letter_it).toContain('Parrocchia di San Giovanni');
+    expect(p.letter_it).not.toContain('Parrocchia Parrocchia');
+    const m = draft({
+      request_type: 'militare_foglio_matricolare',
+      military: { birth_class: 1890, rank: 'Zappatore' },
+    });
+    expect(m.letter_it).toContain('dello Zappatore');
+  });
+  it('writes a former name as recorded, not as typed', () => {
+    const r = draft({
+      request_type: 'archivio_di_stato_riproduzione',
+      comune: 'corneto',
+      event: { type: 'birth', year: 1880 },
+    });
+    expect(r.letter_it).toContain('Corneto (oggi Tarquinia)');
+    expect(r.letter_it).not.toContain('corneto (oggi');
+  });
+});
+
 describe('cite_source', () => {
   it('maps every way of knowing to one of the five evidence labels', () => {
     expect(new Set(Object.values(SEEN_AS))).toEqual(new Set(EVIDENCE_LABELS));

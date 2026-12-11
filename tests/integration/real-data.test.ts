@@ -77,4 +77,45 @@ describe.skipIf(!existsSync(DB_PATH))('real database smoke test', () => {
     expect(resolveComuneInput(store, { comune: 'Tarquinia' }).also_means).toBeUndefined();
     store.close();
   });
+  it('does not answer for a look-alike, a ceded place or the wrong province', () => {
+    const store = new SqliteStore(DB_PATH);
+    const get = (comune: string, province?: string) =>
+      resolveComuneInput(store, { comune, province });
+    const fails = (comune: string, province?: string) => {
+      try {
+        get(comune, province);
+      } catch (e) {
+        return `${(e as { code: string }).code}: ${(e as Error).message}`;
+      }
+      return 'resolved';
+    };
+    // English and everyday names map to the official name.
+    expect(get('Venice').comune.name).toBe('Venezia');
+    expect(get('Naples').comune.name).toBe('Napoli');
+    expect(get('Reggio Emilia').comune.name).toBe("Reggio nell'Emilia");
+    expect(get('Venice').resolved_from).toContain('official Italian name');
+    // Abbreviated saints.
+    expect(get('S. Angelo in Vado').comune.name).toBe("Sant'Angelo in Vado");
+    expect(get('S.Maria Capua Vetere').comune.name).toBe('Santa Maria Capua Vetere');
+    // Similar-looking names are offered, never chosen.
+    expect(fails('Tuscany')).toMatch(/^comune_not_found: .*Similar names/);
+    expect(fails('Sardegna')).toMatch(/^comune_not_found/);
+    // Ceded in 1947.
+    expect(fails('Pola')).toMatch(/^comune_ceded_abroad: Pola \(ceded to a foreign state on 1947/);
+    expect(fails('Zara')).toMatch(/^comune_ceded_abroad/);
+    expect(fails('Fiume')).toMatch(/^comune_ambiguous: .*ceded.*Fiume Veneto/);
+    expect(get('Fiume Veneto').comune.name).toBe('Fiume Veneto');
+    // Province: wrong is an error; a short form or an old code is accepted.
+    expect(fails('Roma', 'Milano')).toMatch(
+      /^comune_not_found: No place called "Roma" in province/,
+    );
+    expect(get('Peglio', 'Pesaro').comune.province_abbr).toBe('PU');
+    expect(get('Peglio', 'PS').comune.province_abbr).toBe('PU');
+    // Same comune under its Italian name alone: no "today part of".
+    expect(get('Bolzano').resolved_from).toBeUndefined();
+    expect(get('Corneto').resolved_from).toContain('today Tarquinia');
+    expect(get('corneto').matched_name).toBe('Corneto');
+    expect(get('Borgo Panigale').resolved_from).toContain('today part of Bologna');
+    store.close();
+  });
 });

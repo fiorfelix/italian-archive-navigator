@@ -86,6 +86,23 @@ export function whichRecordsExist(
     event: { type: input.event, ...EVENT_LABEL[input.event], year: input.year },
   };
 
+  // Military records of recent classes are with the Army, not the civil registry office.
+  if ((recent || bornLate) && input.event === 'military' && best) {
+    const army = best.rule.holders.filter((h) => h.office_type === 'ufficio_documentale_militare');
+    return {
+      ...base,
+      routed_to_comune: false,
+      access_note:
+        `The birth class is ${recent ? `less than ${RECENT_YEARS} years old` : `after ${BORN_AFTER}`}, so the record may concern a living person. ` +
+        'Ask the Army documentation office for the place of birth: the office decides whether and what it can release, and may ask for the consent of the person or the heirs.',
+      regime: { code: best.rule.regime, ...regimeLabel(best.rule) },
+      records: best.rule.records,
+      holders: army.length ? army : best.rule.holders,
+      rule: ruleOut(best.rule),
+      notes,
+    };
+  }
+
   if (recent || bornLate) {
     return {
       ...base,
@@ -120,7 +137,9 @@ export function whichRecordsExist(
       regime: null,
       notes: [
         ...notes,
-        'No rule covers this place, year and event yet. Try the parish (registri parrocchiali) and the diocesan archive.',
+        input.event === 'military'
+          ? 'No rule covers military records for this place and year yet. Conscription lists by birth class start after Unification; for earlier service try the State Archive of the province.'
+          : 'No rule covers this place, year and event yet. Try the parish (registri parrocchiali) and the diocesan archive.',
       ],
     };
   }
