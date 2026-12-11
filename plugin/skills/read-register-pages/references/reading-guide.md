@@ -5,14 +5,18 @@ registers vary by place and period, so trust the page in front of you.
 
 ## Civil registers (stato civile), from 1866
 
+Italian civil registration began on 1 January 1866 in most of the country, and in 1871 in
+Veneto, Mantua and Rome with Lazio; the connector's register guide gives the regime for a
+comune and year.
+
 - **Opening:** "L'anno milleottocentottanta, addì cinque di marzo, a ore dieci antimeridiane,
   nella Casa comunale. Avanti di me … Sindaco / Assessore delegato, Ufficiale dello Stato Civile
   del Comune di …, è comparso …". The date of the act is the date of the declaration, not
   always of the event: the event's date and hour usually follow ("è nato … il giorno …").
 - **Numbers and dates in words:** "milleottocentottanta" = 1880; "millenovecentodue" = 1902;
   "addì" = on the day; "ore antimeridiane / pomeridiane" = a.m. / p.m.
-- **Persons:** "figlio di … e di …"; "fu" before a name = deceased ("di fu Giuseppe" = son of
-  the late Giuseppe); "domiciliato / residente in …"; "possidente" (landowner), "contadino"
+- **Persons:** "figlio di … e di …"; "fu" before a name = deceased ("fu Giuseppe" or "del fu
+  Giuseppe" = son of the late Giuseppe; "di Giuseppe" = the father is alive); "domiciliato / residente in …"; "possidente" (landowner), "contadino"
   (farmer), "bracciante" (day labourer), "casalinga" (housewife), "calzolaio" (shoemaker).
 - **Births:** informant (often the father or the midwife, "levatrice"), the child presented,
   given names imposed, two witnesses. Foundlings: "esposto/a", a given surname.
@@ -20,7 +24,7 @@ registers vary by place and period, so trust the page in front of you.
   dates; witnesses. The supporting papers (allegati) are in a separate volume.
 - **Deaths:** age, place of death, spouse ("vedova/o di …", "marito/moglie di …"), informants.
 - **Margins:** act number and name; later annotations of marriage, death, recognition,
-  rectification, citizenship.
+  rectification and other changes of status.
 
 ## Earlier civil registers
 

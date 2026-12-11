@@ -33,6 +33,7 @@ Each fact:
 | date     | yyyy-mm-dd, yyyy-mm, yyyy, "about 1855", "before 1876" or "after 1890"                       | 1880-03-05                                  |
 | place    | place as recorded                                                                            | Montefiore                                  |
 | value    | text for occupation, residence and note facts; empty otherwise                               |                                             |
+| with     | marriage facts only: the id of the other spouse                                              | p4                                          |
 | evidence | VERIFIED, INDEX, SECONDARY, INFERENCE or FAMILY_ACCOUNT                                      | VERIFIED                                    |
 | source   | the citation (from `cite_source`)                                                            | Comune di Montefiore, Nati 1880, atto n. 45 |
 | act_id   | the row in acts.csv, if any                                                                  | montefiore-1880-nati-45                     |
@@ -44,3 +45,5 @@ Rules:
 - Names exactly as in the records; alternative spellings go in `notes`.
 - A fact without a source is `FAMILY_ACCOUNT` or `INFERENCE`, never `VERIFIED`.
 - Conflicting facts: two entries of the same `type`, each with its own source.
+- A marriage fact is written on both spouses, each naming the other in `with`, so a second
+  marriage is attached to the right partner.

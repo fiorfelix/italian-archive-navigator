@@ -1,6 +1,6 @@
 ---
 name: italian-records-research
-description: Research Italian ancestors' records. Use when the user asks where an Italian birth, marriage, death or military record is kept, what an Italian town was called or which comune it belonged to in a given year, which archive or office to write to, how to request a record from an Italian Comune, State Archive (Archivio di Stato), parish or Army office, or how to cite an Italian record.
+description: Research Italian ancestors' records. Use when the user asks where an Italian birth, marriage, death or military record is kept, what an Italian town was called or which comune it belonged to in a given year, which archive or office to write to, how to request a record from an Italian Comune, State Archive (Archivio di Stato), parish or Army office, or how to cite an Italian record. For images of register pages to read, use collect-register-pages.
 ---
 
 # Italian records research
@@ -19,11 +19,17 @@ the province if known.
 - If the answer is ambiguous, show the candidates and ask which one, or ask for the province.
   Don't pick one yourself.
 - If a note says the name was also another comune's former name, mention it.
+- If a tool answers that the place was ceded to a foreign state (towns that left Italy in
+  1947), tell the user: its records are not with an Italian comune today, and the place
+  history shows its dates and former province.
+- If a tool offers similar names because it found none spelled as given, show them and ask;
+  use the Italian name of the place.
 
 ## 2. Find out which records exist and who holds them
 
 Call `which_records_exist` with the comune (or its ISTAT code), the year and the event
-(`birth`, `marriage`, `death` or `military`; for military, the year is the birth class).
+(`birth`, `marriage`, `death` or `military`; for military, the year is the birth class). For a
+baptism ask as `birth`, for a burial as `death`, for banns as `marriage`.
 
 - Report the regime, the records to expect, and each holder (Comune, State Archive, parish,
   diocese, Army office), with any fallbacks.
@@ -43,11 +49,17 @@ Call `find_archive_contact` with the comune and the office type (`stato_civile`,
 PEC. If the result is a directory rather than an office, name the directory and say that the
 specific office has to be looked up there.
 
+- A holder that is a parish has no lookup of its own: ask for `diocesi`, and say that the
+  parish is found through the diocese's directory.
+- A holder that is the Ministry of Defence: there is no contact lookup; the letter tool
+  addresses it when asked (the `addressee` option of a military request).
+
 ## 4. Draft the request letter, if the user wants one
 
 Call `draft_request_letter` with the request type and everything the user has told you: the
 person (names, parents, birth and death places and dates, sex for Italian agreement), the
-event, the act number and banns if known, and the requester's details.
+event, the act number and banns if known, and the requester's details. Use the field names the
+tool lists; it refuses a field it does not know, so correct the name and call again.
 
 - Ask for the details listed in `missing_fields` that the user can supply, then draft again.
   Leave the rest marked `[DA COMPLETARE: …]`.

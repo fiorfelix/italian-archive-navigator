@@ -30,7 +30,11 @@ agree), and record an uncertain connection as `INFERENCE`.
 Anyone born after 1940, or born less than 100 years ago with no known death, is marked
 `living: true` and shown only as "Living person", with no details, in the tree, biographies,
 presentations and exports. Make a fuller copy only if the user explicitly asks, for their own
-private use.
+private use. For a person born after 1940 whose death is recorded, the user may ask to show
+them; do it only for that person and only on request.
+
+Users often start from themselves. A hidden person cannot be the starting person of a tree:
+start it at the nearest ancestor who is not hidden, and say so.
 
 ## 3. The tree
 
@@ -46,7 +50,8 @@ private use.
 
 ## 4. Biographies
 
-Write one Markdown file per person in `outputs/bios/` (with the `.markdown` extension), following
+Write one Markdown file per person in the `bios` folder inside `outputs` (with the `.markdown`
+extension; the person's `bio` field holds the file's name without it), following
 `references/biography-guide.md`: a short narrative in plain language where every statement has
 a footnote with its source and evidence label, uncertainty said plainly, and a list of open
 questions and next records to look for (use the connector's `which_records_exist` and

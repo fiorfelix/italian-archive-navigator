@@ -62,9 +62,11 @@ work with stays with you:
   folder (Claude Code or Cowork) or in your chat, never sent to this project.
 - The plugin doesn't fetch anything from the web: you collect register pages yourself, with each
   source's own tools.
-- If you ask for a presentation in Google Slides and have your own Google Drive or Google Slides
-  connector in Claude, the presentation and the images you chose are saved in your own Google
-  Drive through that connector, under Google's terms. Nothing goes to Google otherwise.
+- If you have your own Google Drive connector in Claude, the plugin asks once whether to keep
+  a private copy of your research archive in your own Drive, and does so only if you agree. If
+  you ask for a presentation in Google Slides, the presentation and the images you chose are
+  saved in your own Drive through that connector. Both are under Google's terms. Nothing goes
+  to Google otherwise.
 - The only service the plugin contacts on its own is the connector described above.
 
 ## The information pages

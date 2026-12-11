@@ -1,6 +1,6 @@
 ---
 name: collect-register-pages
-description: Guide the user to get images of Italian register pages to read. Use when the user wants pages from Portale Antenati, FamilySearch, a State Archive, a diocese or another source, asks how to get or save register images, or wants a checklist of pages to collect.
+description: Guide the user to get images of Italian register pages to read (images to study, not certified copies from an office). Use when the user wants pages from Portale Antenati, FamilySearch, a State Archive, a diocese or another source, asks how to get or save register images, or wants a checklist of pages to collect.
 ---
 
 # Collect register pages
@@ -26,6 +26,9 @@ source not listed, the user checks the site's own terms and help pages; the conn
 - Don't operate the user's browser or computer to page through a viewer, open pages or take
   screenshots for them. The user gets the pages; you guide them.
 - Nothing beyond the Claude app they already use is needed. Don't ask them to add software.
+- When a page needs a sign-in, or you cannot reach it: the user opens it themselves, saves or
+  photographs the page, attaches it here, and pastes the page's web address. The address and
+  today's date go into the citation (`cite_source`) and the sources table.
 
 ## 3. Make a checklist
 
@@ -46,4 +49,5 @@ room, where the archive allows it, under its rules.
 ## 5. Then
 
 Hand over to `read-register-pages` to read the pages, and `organise-archive` to keep them tidy,
-with a row in `sources.csv` for each page (where it is in its source, and its licence or terms).
+with one row in `sources.csv` for the register (where it is in its source, its terms of use,
+and the page files).

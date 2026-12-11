@@ -49,7 +49,7 @@ Le skill del plugin funzionano nella tua app di Claude e sono solo istruzioni di
 
 - Pagine dei registri, trascrizioni, elenco delle persone e altre note restano nella tua cartella d'archivio (Claude Code o Cowork) o nella tua chat, e non vengono mai inviati a questo progetto.
 - Il plugin non scarica nulla dal web: le pagine dei registri le raccogli tu, con gli strumenti di ciascuna fonte.
-- Se chiedi una presentazione in Google Slides e hai un tuo connettore Google Drive o Google Slides in Claude, la presentazione e le immagini scelte vengono salvate nel tuo Google Drive tramite quel connettore, secondo i termini di Google. Altrimenti nulla va a Google.
+- Se hai un tuo connettore Google Drive in Claude, il plugin chiede una volta se tenere una copia privata del tuo archivio di ricerca nel tuo Drive, e lo fa solo se accetti. Se chiedi una presentazione in Google Slides, la presentazione e le immagini scelte vengono salvate nel tuo Drive tramite quel connettore. In entrambi i casi valgono i termini di Google. Altrimenti nulla va a Google.
 - L'unico servizio che il plugin contatta da solo è il connettore descritto sopra.
 
 ## Queste pagine informative

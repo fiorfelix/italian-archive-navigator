@@ -52,8 +52,10 @@ person" card only: their spouses are not named and their children are not expand
 The person's name, then one row per fact: type, date (written out, for example 5 March 1880,
 or as recorded when approximate), place and value joined by `·`, the evidence label as a
 small coloured badge, and the source below it in smaller muted text. When two facts disagree,
-add a short note under them saying the sources disagree. Then a "Biography" entry that opens
-the biography file (the `bio` path, relative to `outputs/`) if there is one, and notes. A living
+add a short note under them saying the sources disagree. Then, if the person has a biography,
+a "Biography" entry that shows its text inside the panel: embed each biography's text in the
+page's data, so it opens offline and in chat (a page cannot open another file there). Then
+notes. A living
 person's card can be clicked, but the panel says only "Details of people who may be alive are
 not shown."
 
