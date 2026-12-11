@@ -425,6 +425,10 @@ export function draftRequestLetter(
     evento: ev.type ? EVENT_IT[ev.type] : undefined,
     evento_parrocchia: ev.type ? EVENT_PARISH[ev.type] : undefined,
     serie: input.act?.series ?? (ev.type ? SERIES_IT[ev.type] : undefined),
+    // Before 1866 the registers are not the Italian state's: name the fonds neutrally.
+    fondo: eventYear !== undefined && eventYear < 1866 ? 'Stato civile' : 'Stato civile italiano',
+    // The register is the comune's; a frazione is named after it.
+    comune_registro: isPart ? `${comuneToday} (località ${asked})` : comuneAtto,
     del_data_evento: ev.date && /^\d{4}-\d{2}-\d{2}$/.test(ev.date) ? delDate(ev.date) : undefined,
     data_o_anno: italianDate(ev.date) ?? (eventYear ? String(eventYear) : undefined),
     anno: eventYear ? String(eventYear) : undefined,

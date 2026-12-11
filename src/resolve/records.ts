@@ -169,7 +169,10 @@ export function whichRecordsExist(
 
   // Year-level coverage of State Archive series (e.g. missing years), when the archive is a holder.
   const coverage =
-    input.event !== 'military' && r.holders.some((h) => h.office_type === 'archivio_di_stato')
+    // The series lists describe Italian civil registration; they say nothing about earlier regimes.
+    input.event !== 'military' &&
+    r.regime === 'italian_civil' &&
+    r.holders.some((h) => h.office_type === 'archivio_di_stato')
       ? seriesCoverage(series, place.istat_code_today, input.year)
       : [];
   // When the question names one of several series of the same comune today (e.g. Bagnaia,

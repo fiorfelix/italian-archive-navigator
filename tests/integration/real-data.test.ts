@@ -105,6 +105,10 @@ describe.skipIf(!existsSync(DB_PATH))('real database smoke test', () => {
     expect(fails('Zara')).toMatch(/^comune_ceded_abroad/);
     expect(fails('Fiume')).toMatch(/^comune_ambiguous: .*ceded.*Fiume Veneto/);
     expect(get('Fiume Veneto').comune.name).toBe('Fiume Veneto');
+    // A name given in part: accepted when it leaves one comune, otherwise asked.
+    expect(get('Mussolinia').comune.name).toBe('Arborea');
+    expect(get('Mussolinia').resolved_from).toContain('Mussolinia di Sardegna');
+    expect(fails('Nizza')).toMatch(/^comune_ambiguous: .*Nizza Monferrato/);
     // Province: wrong is an error; a short form or an old code is accepted.
     expect(fails('Roma', 'Milano')).toMatch(
       /^comune_not_found: No place called "Roma" in province/,

@@ -382,6 +382,19 @@ function hitTiers(store: Store, name: string): (Tier | LazyTier)[] {
     tiers.push({ hits: [...exact, ...variantComuni], quality: 'exact_and_spelling_variant' });
   }
   if (variant.length) tiers.push({ hits: variant, quality: 'spelling_variant' });
+  // A name given in part ("Mussolinia" for "Mussolinia di Sardegna"): comune names, current
+  // or former, that begin with all the words given.
+  const norm = normalizeName(name);
+  if (norm.length >= 4) {
+    tiers.push(() => {
+      const partial = store
+        .allVariants()
+        .filter((x) => x.kind !== 'locality' && normalizeName(x.name).startsWith(`${norm} `))
+        .slice(0, 40)
+        .map((x) => ({ name: x.name, kind: x.kind, ref: x.ref, ref_date: x.ref_date }));
+      return partial.length ? { hits: partial, quality: 'partial_name' } : null;
+    });
+  }
   // Very short keys (e.g. "zzzz" folds to "z") would match almost anything.
   if (v.length >= 4) {
     tiers.push(() => {
@@ -588,6 +601,8 @@ function resolveWith(store: Store, input: ResolveInput, allHits: NameHit[], qual
   let confidence: string;
   if (!matches.length) {
     confidence = 'No match. Check the spelling, or give the province.';
+  } else if (quality === 'partial_name') {
+    confidence = `No place is called exactly "${input.name}"; these names begin with it. Confirm which is meant.`;
   } else if (quality === 'spelling_variant' || quality === 'fuzzy') {
     confidence = `No exact match; these are ${quality === 'fuzzy' ? 'similar-looking names' : 'spelling variants (j/i, double letters)'}. Confirm before relying on them.`;
   } else {

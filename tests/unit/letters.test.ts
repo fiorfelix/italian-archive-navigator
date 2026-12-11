@@ -285,6 +285,13 @@ describe('letter wording', () => {
     });
     expect(m.letter_it).toContain('dello Zappatore');
   });
+  it('names the fonds neutrally before 1866', () => {
+    const at = (year: number) =>
+      draft({ request_type: 'archivio_di_stato_riproduzione', event: { type: 'birth', year } })
+        .letter_it;
+    expect(at(1812)).toContain('Stato civile, Comune di Tarquinia');
+    expect(at(1880)).toContain('Stato civile italiano, Comune di Tarquinia');
+  });
   it('writes a former name as recorded, not as typed', () => {
     const r = draft({
       request_type: 'archivio_di_stato_riproduzione',

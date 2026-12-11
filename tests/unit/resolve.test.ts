@@ -218,7 +218,8 @@ describe('the similar-name search runs only when needed (performance)', () => {
     expect(spy).not.toHaveBeenCalled();
     const r = run('Taquinia');
     expect(r.match_quality).toBe('fuzzy');
-    expect(spy).toHaveBeenCalledTimes(1);
+    // Once for names that begin with the words given, once for similar-looking names (cached list).
+    expect(spy).toHaveBeenCalledTimes(2);
     spy.mockRestore();
   });
 });

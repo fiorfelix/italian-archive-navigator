@@ -130,6 +130,13 @@ export function resolveComuneInput(
       `"${raw}" could mean: ${list.slice(0, 10).join('; ')}${list.length > 10 ? '; …' : ''}. Give the province or the ISTAT code.`,
     );
   }
+  // A name given in part is accepted only when it leaves one comune; otherwise ask.
+  if (r.match_quality === 'partial_name' && targets.size > 1) {
+    throw new ComuneInputError(
+      'comune_ambiguous',
+      `No place is called exactly "${raw}"; it could be: ${listOf(considered)}. Give the full name, the province or the ISTAT code.`,
+    );
+  }
   if (targets.size === 0) {
     throw new ComuneInputError(
       'comune_not_found',
@@ -180,7 +187,9 @@ export function resolveComuneInput(
   const official = r.notes.find((n) => n.includes('its official Italian name'));
   let resolved_from: string | undefined;
   if (official) resolved_from = official;
-  else if (isCurrent && r.match_quality === 'exact') resolved_from = undefined;
+  else if (r.match_quality === 'partial_name') {
+    resolved_from = `"${raw}" understood as ${matched}, today ${isCurrent || renamed ? '' : 'part of '}${comune.name}.`;
+  } else if (isCurrent && r.match_quality === 'exact') resolved_from = undefined;
   else if (isCurrent) {
     resolved_from = `"${raw}" understood as ${comune.name} (spelling variant).`;
   } else {
