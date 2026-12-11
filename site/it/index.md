@@ -12,7 +12,7 @@ Un connettore per Claude, in sola lettura. Indica un luogo, un anno e un evento:
 
 ## Aggiungilo a Claude
 
-Il modo più semplice: aggiungilo dalla directory di Claude. Il plugin porta il connettore insieme a sei competenze di ricerca: lettura delle pagine dei registri, raccolta delle pagine, organizzazione dell'archivio, albero genealogico e biografie, e una presentazione sulla famiglia.
+Il modo più semplice: aggiungilo dalla directory di Claude. Il plugin porta il connettore insieme a sei competenze di ricerca: trovare il luogo, i registri e l'ufficio, raccolta delle pagine dei registri, lettura delle pagine, organizzazione dell'archivio, albero genealogico e biografie, e una presentazione sulla famiglia.
 
 [Aprilo nella directory di Claude ↗](https://claude.ai/directory/italian-archive-navigator)
 
@@ -111,7 +111,7 @@ No. Ti dice dove è conservato un atto e a chi chiederlo, ma non cerca immagini 
 
 ### È gratuito? Serve un account?
 
-Il connettore è gratuito e non richiede account né accesso. Si usa da Claude, aggiungendolo come connettore personalizzato (vedi [Aggiungilo a Claude](https://archives.fiorfelix.com/it/#aggiungi)). Il codice sorgente è aperto, con licenza MIT.
+Il connettore è gratuito e non richiede account né accesso. Si usa da Claude: aggiungilo dalla directory di Claude, oppure come connettore personalizzato (vedi [Aggiungilo a Claude](https://archives.fiorfelix.com/it/#aggiungi)). Il codice sorgente è aperto, con licenza MIT.
 
 ## Guide
 

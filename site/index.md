@@ -12,7 +12,7 @@ A read-only connector for Claude. Ask about a place, a year and an event, and Cl
 
 ## Add it to Claude
 
-Easiest: add it from the Claude directory. The plugin brings the connector together with six research skills: reading register pages, collecting them, organising your archive, the family tree and biographies, and a family presentation.
+Easiest: add it from the Claude directory. The plugin brings the connector together with six research skills: finding the place, the records and the office, collecting register pages, reading them, organising your archive, the family tree and biographies, and a family presentation.
 
 [Open it in the Claude directory ↗](https://claude.ai/directory/italian-archive-navigator)
 
@@ -109,7 +109,7 @@ No. It tells you where a record is kept and who to ask, but it does not search r
 
 ### Is it free? Do I need an account?
 
-The connector is free and needs no account or sign-in. You use it from Claude, by adding it as a custom connector (see [Add it to Claude](https://archives.fiorfelix.com/#add)). The source code is open under the MIT licence.
+The connector is free and needs no account or sign-in. You use it from Claude: add it from the Claude directory, or as a custom connector (see [Add it to Claude](https://archives.fiorfelix.com/#add)). The source code is open under the MIT licence.
 
 ## Guides
 

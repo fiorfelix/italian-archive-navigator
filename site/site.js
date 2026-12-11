@@ -6,7 +6,7 @@
     button.addEventListener('click', function () {
       var source = document.getElementById(button.getAttribute('data-copy'));
       if (!source) return;
-      var text = source.textContent.trim();
+      var text = source.textContent.replace(/\s+/g, ' ').trim();
       var done = function () {
         button.textContent = copied;
         setTimeout(function () {
@@ -25,7 +25,7 @@
 })();
 
 // Phone menu (details.menu): close it after a link is chosen (links to a section of the same page
-// would otherwise leave it open over the content) and on Escape.
+// would otherwise leave it open over the content), on a tap outside it, and on Escape.
 (function () {
   var menu = document.querySelector('nav.site details.menu');
   if (!menu) return;
@@ -33,6 +33,9 @@
     link.addEventListener('click', function () {
       menu.open = false;
     });
+  });
+  document.addEventListener('click', function (event) {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
   });
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape' && menu.open) {

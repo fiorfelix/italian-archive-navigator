@@ -568,7 +568,8 @@ nav.site details.menu {
   nav.site .menu-links {
     display: flex;
     flex-direction: column;
-    max-height: calc(100vh - 120px);
+    max-height: calc(100vh - 60px);
+    max-height: calc(100dvh - 60px);
     overflow-y: auto;
     padding: 4px 12px 14px;
     border-top: 1px solid var(--border);
@@ -600,5 +601,21 @@ nav.site details.menu {
   nav.site .bars::before,
   nav.site .bars::after {
     transition: none;
+  }
+}
+
+/* Long button labels wrap on phones instead of widening the page. */
+@media (max-width: 639px) {
+  .card.add .btn {
+    display: block;
+    white-space: normal;
+    text-align: center;
+  }
+}
+/* On wider screens the menu buttons take two rows: keep section headings clear of them. */
+@media (min-width: 640px) {
+  h2,
+  h3 {
+    scroll-margin-top: 110px;
   }
 }
