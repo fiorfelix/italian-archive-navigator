@@ -28,7 +28,7 @@
 - [Atti di stato civile: Comune o Archivio di Stato?](https://archives.fiorfelix.com/it/guide/comune-o-archivio-di-stato.md): Perché gli atti di nascita, matrimonio e morte esistono in due originali, quale conserva il Comune, quale l'Archivio di Stato, e dove cercare prima del 1866.
 - [Fogli matricolari e liste di leva: dove trovarli](https://archives.fiorfelix.com/it/guide/fogli-matricolari.md): Dove si trovano le liste di leva e i fogli matricolari dell'Esercito: Archivio di Stato, Ufficio documentale dell'Esercito o Ministero della Difesa.
 - [Come richiedere l'atto di nascita di un antenato](https://archives.fiorfelix.com/it/guide/richiedere-atto-di-nascita.md): A chi scrivere, cosa indicare e quale documento chiedere (certificato, estratto per riassunto o per copia integrale) per un atto di nascita, matrimonio o morte.
-- [Privacy](https://archives.fiorfelix.com/it/privacy.md): Informativa sulla privacy del connettore Italian Genealogy Archive Navigator per Claude: nessun account, contenuti delle richieste non conservati, log senza indirizzi.
+- [Informativa sulla privacy](https://archives.fiorfelix.com/it/privacy.md): Informativa sulla privacy del connettore Italian Genealogy Archive Navigator per Claude: nessun account, contenuti delle richieste non conservati, log senza indirizzi.
 
 ## Optional
 

@@ -1,5 +1,5 @@
 ---
-title: "Privacy · Italian Genealogy Archive Navigator"
+title: "Informativa sulla privacy · Italian Genealogy Archive Navigator"
 description: "Informativa sulla privacy del connettore Italian Genealogy Archive Navigator per Claude: nessun account, contenuti delle richieste non conservati, log senza indirizzi."
 url: https://archives.fiorfelix.com/it/privacy
 language: it
