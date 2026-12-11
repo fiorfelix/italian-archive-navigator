@@ -1,3 +1,4 @@
+import { FUTURE_YEAR, notInFuture } from './year.js';
 import type { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import type { Store } from '../data/store.js';
@@ -9,8 +10,6 @@ import { EVENT_TYPES } from '../rules/schema.js';
 import { toolError, type StoreProvider } from './common.js';
 import { nameText } from './validation.js';
 
-const CURRENT_YEAR = new Date().getFullYear();
-
 export const recordsInput = z.object({
   comune: nameText(100).describe('Comune name (any era, or a frazione) or 6-digit ISTAT code.'),
   province: nameText(60).optional().describe('Optional province code or name.'),
@@ -18,14 +17,14 @@ export const recordsInput = z.object({
     .number()
     .int()
     .min(1500)
-    .max(CURRENT_YEAR)
+    .refine(notInFuture, FUTURE_YEAR)
     .describe('Year of the event. For "military", the birth year (classe di leva).'),
   event: z.enum(EVENT_TYPES).describe('birth, marriage, death, or military.'),
   person_birth_year: z
     .number()
     .int()
     .min(1500)
-    .max(CURRENT_YEAR)
+    .refine(notInFuture, FUTURE_YEAR)
     .optional()
     .describe('Optional birth year of the person, for marriages and deaths.'),
 });

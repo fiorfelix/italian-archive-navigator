@@ -1,3 +1,4 @@
+import { FUTURE_YEAR, notInFuture } from './year.js';
 import type { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import { TEMPLATES_DIR } from '../config.js';
@@ -6,7 +7,6 @@ import { instrument } from '../log.js';
 import { toolError, type StoreProvider } from './common.js';
 import { nameText, pastDate } from './validation.js';
 
-const CURRENT_YEAR = new Date().getFullYear();
 const name = nameText(120);
 /** Identifiers such as act or matricola numbers: clients may send them as numbers or text. */
 const identifier = z.union([z.string().trim().max(40), z.number().int().nonnegative()]);
@@ -48,7 +48,7 @@ export const letterInput = z.strictObject({
     .strictObject({
       type: z.enum(['birth', 'marriage', 'death']).optional(),
       date: isoOrYear.optional(),
-      year: z.number().int().min(1500).max(CURRENT_YEAR).optional(),
+      year: z.number().int().min(1500).refine(notInFuture, FUTURE_YEAR).optional(),
       place: name.optional(),
     })
     .optional(),
@@ -57,7 +57,7 @@ export const letterInput = z.strictObject({
   act: z
     .strictObject({
       number: identifier.optional(),
-      year: z.number().int().min(1500).max(CURRENT_YEAR).optional(),
+      year: z.number().int().min(1500).refine(notInFuture, FUTURE_YEAR).optional(),
       series: nameText(120).optional(),
       banns: z
         .strictObject({ number: identifier.optional(), date: isoOrYear.optional() })
@@ -74,7 +74,7 @@ export const letterInput = z.strictObject({
   military: z
     .strictObject({
       birth_date: isoOrYear.optional(),
-      birth_class: z.number().int().min(1800).max(CURRENT_YEAR).optional(),
+      birth_class: z.number().int().min(1800).refine(notInFuture, FUTURE_YEAR).optional(),
       birth_place: name.optional(),
       matricola: identifier.optional(),
       district: nameText(120).optional(),

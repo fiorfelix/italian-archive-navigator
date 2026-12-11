@@ -1,3 +1,4 @@
+import { FUTURE_YEAR, notInFuture } from './year.js';
 import type { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import { citeSource, SEEN_AS } from '../letters/cite.js';
@@ -5,7 +6,6 @@ import { instrument } from '../log.js';
 import { toolError } from './common.js';
 import { nameText, pastDate } from './validation.js';
 
-const CURRENT_YEAR = new Date().getFullYear();
 const text = nameText;
 /** Identifiers such as act numbers: clients may send them as numbers or as text. */
 const identifier = z.union([z.string().trim().min(1).max(40), z.number().int().nonnegative()]);
@@ -15,7 +15,7 @@ export const citeInput = z.object({
   fonds: text(150).optional().describe('Fonds (fondo), e.g. "Stato civile italiano".'),
   series: text(150).optional().describe('Series, e.g. "Nati".'),
   comune: text(100).optional(),
-  year: z.number().int().min(1000).max(CURRENT_YEAR).optional(),
+  year: z.number().int().min(1000).refine(notInFuture, FUTURE_YEAR).optional(),
   record_type: z
     .enum(['birth', 'marriage', 'death', 'baptism', 'burial', 'military', 'other'])
     .optional(),

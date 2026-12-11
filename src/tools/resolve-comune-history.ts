@@ -1,3 +1,4 @@
+import { FUTURE_YEAR, notInFuture } from './year.js';
 import type { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import type { Store } from '../data/store.js';
@@ -5,8 +6,6 @@ import { instrument } from '../log.js';
 import { resolveComuneHistory } from '../resolve/comune-history.js';
 import { toolError, type StoreProvider } from './common.js';
 import { nameText } from './validation.js';
-
-const CURRENT_YEAR = new Date().getFullYear();
 
 export const resolveInput = z.object({
   name: nameText(100).describe(
@@ -19,7 +18,7 @@ export const resolveInput = z.object({
     .number()
     .int()
     .min(1000)
-    .max(CURRENT_YEAR)
+    .refine(notInFuture, FUTURE_YEAR)
     .optional()
     .describe('Optional year of the event being researched.'),
 });
