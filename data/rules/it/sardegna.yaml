@@ -10,7 +10,6 @@ rules:
       regions:
         - Piemonte
         - Liguria
-        - Sardegna
         - Valle d'Aosta/Vallée d'Aoste
     period:
       from: '1838-01-01'
@@ -32,6 +31,46 @@ rules:
       - it: Archivio diocesano (copie dei registri, stati delle anime)
         en: Diocesan archive (register copies, status animarum)
     source_url: https://antenati.cultura.gov.it/
+    verified: false
+    reviewed_for: []
+    events:
+      - birth
+      - marriage
+      - death
+  - id: sardegna-isola-1838-1865
+    title: 'Isola di Sardegna 1838–1865: registri parrocchiali (quinque libri)'
+    territory:
+      regions:
+        - Sardegna
+    period:
+      from: '1838-01-01'
+      to: '1865-12-31'
+    regime: parish_only
+    records:
+      - it: Registri parrocchiali (quinque libri)
+        en: Parish registers (quinque libri)
+    holders:
+      - what:
+          it: Registri parrocchiali
+          en: Parish registers
+        office_type: parrocchia
+      - what:
+          it: Archivio diocesano
+          en: Diocesan archive
+        office_type: diocesi
+    fallbacks:
+      - it: Archivio di Stato (stato civile dal 1866)
+        en: State Archive (civil registration from 1866)
+    notes:
+      - The Sardinian rules of 1837 for parish registers with civil validity applied to the mainland only.
+        The State Archive of Cagliari holds civil registration from 1866.
+      - That only church registers were kept on the island before 1866 is inferred from this; not confirmed.
+    source_url: https://antenati.cultura.gov.it/archivio/archivio-di-stato-di-cagliari/
+    sources:
+      - url: https://antenati.cultura.gov.it/wp-content/uploads/2020/12/Marinelli-Moceri.pdf
+        quote: debbono essere tenuti in modo uniforme in tutti i dominii continentali di Sua Maestà.
+      - url: https://antenati.cultura.gov.it/archivio/archivio-di-stato-di-cagliari/
+        quote: conserva i registri dello stato civile con relativi indici alfabetici (1866-1929)
     verified: false
     reviewed_for: []
     events:

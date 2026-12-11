@@ -5,14 +5,14 @@ state: Territori annessi dopo la prima guerra mondiale
 state_en: Territories annexed after the First World War
 rules:
   - id: trentino-parrocchiale-fino-1920
-    title: 'Trentino–Alto Adige prima dell’annessione: registri parrocchiali'
+    title: 'Trentino–Alto Adige fino al 1923: registri parrocchiali con valore civile'
     territory:
       joined_italy:
         from: '1920-01-01'
         to: '1920-12-31'
     period:
       from: '1816-01-01'
-      to: '1920-10-15'
+      to: '1923-12-31'
     regime: foreign_parish
     records:
       - it: Registri parrocchiali (Matrikenbücher) con valore civile
@@ -30,27 +30,34 @@ rules:
       - it: Archivio provinciale (Trento, Bolzano)
         en: Provincial archive (Trento, Bolzano)
     notes:
-      - Annexed on 16 October 1920 (ISTAT). Italian civil registration began after annexation; the exact start
-        date is not yet confirmed.
-    source_url: https://antenati.cultura.gov.it/
+      - Annexed on 16 October 1920 (ISTAT). The parish clergy went on acting as civil registrars until Italian
+        civil registration began in the comuni on 1 January 1924 (R.D. 24 September 1923 n. 2013).
+      - The 1924 date is stated for the Trentino; for Alto Adige it rests on the same decree, which covered
+        all the new provinces.
+    source_url: https://antenati.cultura.gov.it/archivio/archivio-di-stato-di-trento/
     sources:
+      - url: https://antenati.cultura.gov.it/archivio/archivio-di-stato-di-trento/
+        quote: ruolo che essi svolsero fino al primo gennaio 1924, data dell'impianto dello stato civile italiano presso i Comuni trentini
+      - url: https://www.cultura.trentino.it/archivistorici/soggettiproduttori/stampa/5974524
+        quote: Con R.D. datato 24 settembre 1923, n. 2013 sono state estese alle nuove province le disposizioni relative allo stato civile.
       - url: https://situas.istat.it/web/#/apiDetail
         quote: 'ISTAT SITUAS report 100: annexation (AN) of Trentino–Alto Adige comuni on 1920-10-16'
-    verified: false
-    reviewed_for: []
+    verified: true
+    reviewed_for:
+      - Trentino-Alto Adige/Südtirol
     events: &id001
       - birth
       - marriage
       - death
   - id: venezia-giulia-parrocchiale-fino-1921
-    title: 'Venezia Giulia prima dell’annessione: registri parrocchiali'
+    title: 'Venezia Giulia fino al 1923: registri parrocchiali con valore civile'
     territory:
       joined_italy:
         from: '1921-01-01'
         to: '1924-12-31'
     period:
       from: '1816-01-01'
-      to: '1921-01-04'
+      to: '1923-12-31'
     regime: foreign_parish
     records:
       - it: Registri parrocchiali con valore civile
@@ -68,10 +75,17 @@ rules:
       - it: Archivio di Stato (Trieste, Gorizia)
         en: State Archive (Trieste, Gorizia)
     notes:
-      - Annexed on 5 January 1921 (ISTAT; Fiume 1924). Italian civil registration began after annexation;
-        the exact start date is not yet confirmed.
-    source_url: https://antenati.cultura.gov.it/
+      - Annexed on 5 January 1921 (ISTAT; Fiume 1924). The parish clergy went on keeping the registers after
+        annexation. The civil registration fonds of the State Archive of Trieste starts in 1924, the year
+        Italian civil registration began in the new provinces (R.D. 24 September 1923 n. 2013).
+      - One published study dates the start of the civil series in Gorizia and Trieste to 1921 instead; for
+        1921–1923 ask both the parish and the comune.
+    source_url: https://antenati.cultura.gov.it/archivio/archivio-di-stato-di-trieste/
     sources:
+      - url: https://antenati.cultura.gov.it/archivio/archivio-di-stato-di-trieste/
+        quote: conserva il fondo Stato civile di Trieste (1924-1944)
+      - url: https://antenati.cultura.gov.it/wp-content/uploads/2020/12/Marinelli-Moceri.pdf
+        quote: Nelle province di Gorizia e Trieste… la registrazione continuò ad essere compito dei parroci
       - url: https://situas.istat.it/web/#/apiDetail
         quote: 'ISTAT SITUAS report 100: annexation (AN) of Venezia Giulia comuni on 1921-01-05'
     verified: false

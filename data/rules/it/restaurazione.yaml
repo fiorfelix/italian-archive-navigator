@@ -104,3 +104,34 @@ rules:
     reviewed_for:
       - Toscana
     events: *id004
+  - id: rest-parma-piacenza-1816-1865
+    title: 'Ducato di Parma e Piacenza: stato civile fino al 1865'
+    territory:
+      first_provinces:
+        - PR
+        - PC
+    period:
+      from: '1816-01-01'
+      to: '1865-12-31'
+    regime: restoration_civil
+    records:
+      - *id001
+    holders: *id002
+    fallbacks: *id003
+    notes:
+      - Civil registration went on without a break after the French period; the ducal civil code of 23 March
+        1820 kept registers of births, marriages and deaths with a civil registrar.
+      - The State Archive of Parma holds the acts of the districts of Parma and Borgotaro for 1806–1865; the
+        State Archive of Piacenza holds those of its province for 1806–1929.
+    source_url: https://antenati.cultura.gov.it/archivio/archivio-di-stato-di-parma/
+    sources:
+      - url: https://antenati.cultura.gov.it/wp-content/uploads/2020/12/Marinelli-Moceri.pdf
+        quote: istituiva i registri di cittadinanza, nascita, matrimonio, morte, tenuti dall'ufficiale di stato civile.
+      - url: https://antenati.cultura.gov.it/archivio/archivio-di-stato-di-parma/
+        quote: gli Atti dello Stato civile del Circondario di Parma (1806 – 1865)
+      - url: https://antenati.cultura.gov.it/archivio/archivio-di-stato-di-piacenza/
+        quote: conserva gli Atti dello stato civile dei comuni della provincia di Piacenza (1806 – 1929)
+    verified: true
+    reviewed_for:
+      - Emilia-Romagna
+    events: *id004

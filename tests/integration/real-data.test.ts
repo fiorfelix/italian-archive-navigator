@@ -140,4 +140,25 @@ describe.skipIf(!existsSync(DB_PATH))('real database smoke test', () => {
     expect(at('Brugherio', 1870)[1] ?? null).toBeNull();
     store.close();
   });
+  it('applies the regional rules for the years around unification and annexation', () => {
+    const store = new SqliteStore(DB_PATH);
+    const rules = loadRules(RULES_DIR);
+    const rule = (comune: string, year: number) => {
+      const r = whichRecordsExist(store, rules, { comune, year, event: 'birth' });
+      return 'rule' in r ? r.rule?.id : undefined;
+    };
+    // Parish clergy kept the registers until Italian civil registration began in 1924.
+    expect(rule('Trento', 1923)).toBe('trentino-parrocchiale-fino-1920');
+    expect(rule('Trieste', 1923)).toBe('venezia-giulia-parrocchiale-fino-1921');
+    expect(rule('Trento', 1924)).toBe('it-civile-1866');
+    expect(rule('Parma', 1830)).toBe('rest-parma-piacenza-1816-1865');
+    expect(rule('Milano', 1862)).toBe('lombardia-parrocchiale-1860-1865');
+    expect(rule('Bologna', 1860)).toBe('papa-romagna-1815-1859');
+    expect(rule('Bologna', 1862)).toBe('romagna-parrocchiali-1861-1865');
+    // The 1837 rules covered the mainland only; Pavia was split between two states.
+    expect(rule('Cagliari', 1850)).toBe('sardegna-isola-1838-1865');
+    expect(rule('Torino', 1850)).toBe('sardegna-parrocchiale-1837-1865');
+    expect(rule('Voghera', 1850)).toBe('pavia-parrocchiale-1816-1865');
+    store.close();
+  });
 });

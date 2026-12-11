@@ -50,7 +50,6 @@ rules:
         - BG
         - BS
         - CR
-        - PV
         - SO
         - VA
         - LC
@@ -71,3 +70,75 @@ rules:
     source_url: https://antenati.cultura.gov.it/
     verified: false
     reviewed_for: []
+  - id: lombardia-parrocchiale-1860-1865
+    title: 'Lombardia 1860–1865: registri parrocchiali con valore civile'
+    territory:
+      first_provinces:
+        - MI
+        - CO
+        - BG
+        - BS
+        - CR
+        - SO
+        - VA
+        - LC
+        - LO
+    period:
+      from: '1860-01-01'
+      to: '1865-12-31'
+    events:
+      - birth
+      - marriage
+      - death
+    regime: parish_civil
+    records:
+      - it: Registri parrocchiali tenuti con valore civile
+        en: Parish registers kept with civil validity
+    holders: *id001
+    fallbacks: *id002
+    notes:
+      - After Lombardy joined the Kingdom of Sardinia in 1859 the parish priests went on keeping the registers
+        as under Austria, until Italian civil registration began on 1 January 1866. The State Archive of
+        Milan holds civil registration from 1866.
+    source_url: https://antenati.cultura.gov.it/archivio/archivio-di-stato-di-milano/
+    sources:
+      - url: https://antenati.cultura.gov.it/wp-content/uploads/2020/12/Marinelli-Moceri.pdf
+        quote: con patente sovrana del 20 aprile 1815 soppresse i servizi municipali di matrimonio e ne restituì la competenza ai parroci
+      - url: https://www.lombardiabeniculturali.it/archivi/complessi-archivistici/MIBA00A90C/
+        quote: Il primo fascicolo riguarda la tenuta dei registri di stato civile da parte dei parroci
+    verified: true
+    reviewed_for:
+      - Lombardia
+  - id: pavia-parrocchiale-1816-1865
+    title: 'Provincia di Pavia 1816–1865: registri parrocchiali (parte austriaca e parte sarda)'
+    territory:
+      first_provinces:
+        - PV
+    period:
+      from: '1816-01-01'
+      to: '1865-12-31'
+    events:
+      - birth
+      - marriage
+      - death
+    regime: parish_civil
+    records:
+      - it: Registri parrocchiali tenuti con valore civile
+        en: Parish registers kept with civil validity
+    holders: *id001
+    fallbacks: *id002
+    notes:
+      - Before 1859 only the Pavese proper was Austrian. The Lomellina (Mortara, Vigevano), the Siccomario and
+        the Oltrepò (Voghera) belonged to the Kingdom of Sardinia, as did the Bobbio district.
+      - 'In the Austrian part the parish registers had civil validity from 1816. In the Sardinian part they
+        were kept in duplicate with civil validity from 1 January 1838; before that they are church records
+        only.'
+    source_url: https://archivi.cultura.gov.it/fileadmin/risorse/Guida_Generale_A_S/Pavia_.pdf
+    sources:
+      - url: https://archivi.cultura.gov.it/fileadmin/risorse/Guida_Generale_A_S/Pavia_.pdf
+        quote: passarono infatti al Piemonte, insieme alle terre della Lomellina, dell'Oltrepò, del Vigevanasco e del Siccomario
+      - url: https://www.lombardiabeniculturali.it/istituzioni/schede/9052415/
+        quote: 'Nel 1859 la provincia di Pavia era costituita dai seguenti circondari: I di Pavia; II di Bobbio; III di Lomellina; IV di Voghera.'
+    verified: true
+    reviewed_for:
+      - Lombardia

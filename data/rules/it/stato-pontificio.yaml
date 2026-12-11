@@ -223,7 +223,7 @@ rules:
     reviewed_for: []
     events: *id001
   - id: papa-romagna-1815-1859
-    title: 'Legazioni pontificie (Romagna): nessuno stato civile fino al 1859'
+    title: 'Legazioni pontificie (Romagna): nessuno stato civile fino al 1860'
     territory:
       first_provinces:
         - BO
@@ -232,7 +232,7 @@ rules:
         - RA
     period:
       from: '1815-01-01'
-      to: '1859-12-31'
+      to: '1860-12-31'
     regime: parish_only
     records:
       - it: Registri parrocchiali
@@ -326,8 +326,8 @@ rules:
       - it: Archivio diocesano
         en: Diocesan archive
     notes:
-      - Confirmed for the province of Pesaro e Urbino (parish registers 1861–1865 deposited by the Tribunale);
-        not yet confirmed for Ancona, Macerata and Ascoli Piceno.
+      - Confirmed for Pesaro e Urbino and Ascoli Piceno (parish-based registers 1861–1865) and for Ancona
+        (copies of the parish acts for 1862–1865); not yet confirmed for Macerata.
     source_url: https://archivi.cultura.gov.it/fileadmin/risorse/Guida_Generale_A_S/Pesaro_.pdf
     sources:
       - url: https://archivi.cultura.gov.it/fileadmin/risorse/Guida_Generale_A_S/Pesaro_.pdf
@@ -335,3 +335,49 @@ rules:
     verified: false
     reviewed_for:
       - Marche
+  - id: romagna-parrocchiali-1861-1865
+    title: 'Romagna e Bolognese 1861–1865: registri parrocchiali con valore civile'
+    territory:
+      first_provinces:
+        - BO
+        - FE
+        - FC
+        - RA
+    period:
+      from: '1861-01-01'
+      to: '1865-12-31'
+    events:
+      - birth
+      - marriage
+      - death
+    regime: parish_civil
+    records:
+      - it: Registri parrocchiali con valore civile, in duplice copia
+        en: Parish registers with civil validity, kept in duplicate
+    holders:
+      - what:
+          it: Registri parrocchiali
+          en: Parish registers
+        office_type: parrocchia
+      - what:
+          it: Seconda copia (archivio comunale o Archivio di Stato)
+          en: Second copy (comune archive or State Archive)
+        office_type: archivio_di_stato
+    fallbacks:
+      - it: Archivio diocesano
+        en: Diocesan archive
+    notes:
+      - R.D. 26 November 1860 n. 4447 brought the Sardinian rules of 1837 into force, so parish priests kept
+        registers with civil validity. The start on 1 January 1861 is taken from surviving series, not from
+        the text of the decree.
+      - The State Archive of Bologna holds civil registration for 1806–1815 and from 1866; second copies for
+        1861–1865 are often in the comune archive.
+    source_url: https://archiviodistatobologna.it/wp-content/uploads/2024/05/GUIDA-RICERCHE-ANAGRAFICHE-E-MILITARI.pdf
+    sources:
+      - url: https://archivi.ibc.regione.emilia-romagna.it/ibc-cms/cms.find?id=IBCAS00057&physDoc=50&flagfind=customViewXML&munu_str=0_1_1&numDoc=69&comune=Verucchio
+        quote: Il R.D. 26 novembre 1860 n. 4447 rendeva esecutive le Regie Lettere Patenti del 20 giugno 1837 e l'annesso Regolamento
+      - url: https://archiviodistatobologna.it/wp-content/uploads/2024/05/GUIDA-RICERCHE-ANAGRAFICHE-E-MILITARI.pdf
+        quote: i registri dello stato civile dal 1806 al 1815 e dal 1866 al 1899
+    verified: true
+    reviewed_for:
+      - Emilia-Romagna
