@@ -3,7 +3,7 @@ title: "Italian Genealogy Archive Navigator · Find Italian ancestry records: bi
 description: "Italian genealogy and family history: find where an Italian ancestor's birth, marriage, death or military record is kept today, the office's address and PEC, and a request letter in Italian. A free connector for Claude."
 url: https://archives.fiorfelix.com/
 language: en
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # Find where an Italian ancestor's record is kept, and ask for it

@@ -3,7 +3,7 @@ title: "When your ancestor's Italian town changed its name · Italian Genealogy 
 description: "Italian comuni have been renamed, merged, split and moved between provinces since 1861. How to find today's comune and the right office for an old place name."
 url: https://archives.fiorfelix.com/guides/italian-town-name-changes
 language: en
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 [All guides](https://archives.fiorfelix.com/guides)

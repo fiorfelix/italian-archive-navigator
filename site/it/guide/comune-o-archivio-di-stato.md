@@ -3,7 +3,7 @@ title: "Atti di stato civile: Comune o Archivio di Stato? · Italian Genealogy A
 description: "Perché gli atti di nascita, matrimonio e morte esistono in due originali, quale conserva il Comune, quale l'Archivio di Stato, e dove cercare prima del 1866."
 url: https://archives.fiorfelix.com/it/guide/comune-o-archivio-di-stato
 language: it
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 [Tutte le guide](https://archives.fiorfelix.com/it/guide)

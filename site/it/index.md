@@ -3,7 +3,7 @@ title: "Genealogia italiana: trovare gli atti di nascita, matrimonio e morte deg
 description: "Genealogia italiana e albero genealogico: scopri dove si trova oggi l'atto di nascita, matrimonio, morte o il foglio matricolare di un antenato, l'indirizzo e la PEC dell'ufficio e la lettera di richiesta. Un connettore gratuito per Claude."
 url: https://archives.fiorfelix.com/it/
 language: it
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # Scopri dove si trova l'atto di un antenato, e come richiederlo

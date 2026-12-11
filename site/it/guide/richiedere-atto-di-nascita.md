@@ -3,7 +3,7 @@ title: "Come richiedere l'atto di nascita di un antenato · Italian Genealogy Ar
 description: "A chi scrivere, cosa indicare e quale documento chiedere (certificato, estratto per riassunto o per copia integrale) per un atto di nascita, matrimonio o morte."
 url: https://archives.fiorfelix.com/it/guide/richiedere-atto-di-nascita
 language: it
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 [Tutte le guide](https://archives.fiorfelix.com/it/guide)

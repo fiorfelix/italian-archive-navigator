@@ -3,7 +3,7 @@ title: "Se il comune del tuo antenato ha cambiato nome · Italian Genealogy Arch
 description: "Dal 1861 i comuni italiani sono stati rinominati, fusi, divisi e spostati tra province. Come trovare il comune di oggi e l'ufficio giusto per un vecchio nome di luogo."
 url: https://archives.fiorfelix.com/it/guide/comune-cambiato-nome
 language: it
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 [Tutte le guide](https://archives.fiorfelix.com/it/guide)

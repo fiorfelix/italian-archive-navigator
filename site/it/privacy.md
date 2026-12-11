@@ -3,7 +3,7 @@ title: "Privacy · Italian Genealogy Archive Navigator"
 description: "Informativa sulla privacy del connettore Italian Genealogy Archive Navigator per Claude: nessun account, contenuti delle richieste non conservati, log senza indirizzi."
 url: https://archives.fiorfelix.com/it/privacy
 language: it
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # Informativa sulla privacy

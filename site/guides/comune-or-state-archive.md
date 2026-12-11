@@ -3,7 +3,7 @@ title: "Italian civil records: Comune or State Archive? · Italian Genealogy Arc
 description: "Why Italian birth, marriage and death records exist in two originals, which one the Comune keeps, which one is at the Archivio di Stato, and where to look before 1866."
 url: https://archives.fiorfelix.com/guides/comune-or-state-archive
 language: en
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 [All guides](https://archives.fiorfelix.com/guides)

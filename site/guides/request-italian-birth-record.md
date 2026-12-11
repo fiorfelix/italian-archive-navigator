@@ -3,7 +3,7 @@ title: "How to request an Italian ancestor's birth record · Italian Genealogy A
 description: "Who to write to, what to include, and which kind of copy to ask for (certificate, extract or full copy) when requesting a birth, marriage or death record from Italy."
 url: https://archives.fiorfelix.com/guides/request-italian-birth-record
 language: en
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 [All guides](https://archives.fiorfelix.com/guides)
