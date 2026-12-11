@@ -6,6 +6,7 @@ import { SqliteStore } from '../../src/data/sqlite-store.js';
 import { findArchiveContact } from '../../src/resolve/archive-contact.js';
 import { resolveComuneHistory } from '../../src/resolve/comune-history.js';
 import { resolveComuneInput } from '../../src/resolve/comune-input.js';
+import { whichRecordsExist } from '../../src/resolve/records.js';
 
 // Runs only after `npm run refresh-data` has built the real database.
 describe.skipIf(!existsSync(DB_PATH))('real database smoke test', () => {
@@ -120,6 +121,23 @@ describe.skipIf(!existsSync(DB_PATH))('real database smoke test', () => {
     expect(get('Corneto').resolved_from).toContain('today Tarquinia');
     expect(get('corneto').matched_name).toBe('Corneto');
     expect(get('Borgo Panigale').resolved_from).toContain('today part of Bologna');
+    store.close();
+  });
+  it('gives a comune created by merger the history of the comuni it was made from', () => {
+    const store = new SqliteStore(DB_PATH);
+    const rules = loadRules(RULES_DIR);
+    const at = (comune: string, year: number) => {
+      const r = whichRecordsExist(store, rules, { comune, year, event: 'birth' });
+      const rule = 'rule' in r ? r.rule?.id : undefined;
+      return [rule, r.comune.in_that_year.joined_kingdom_of_italy];
+    };
+    // Created in 2010 and 1867 from comuni annexed in 1920 and 1866.
+    expect(at('Ledro', 1880)).toEqual(['trentino-parrocchiale-fino-1920', '1920-10-16']);
+    expect(at('Comano Terme', 1880)).toEqual(['trentino-parrocchiale-fino-1920', '1920-10-16']);
+    expect(at('Vittorio Veneto', 1868)).toEqual(['it-veneto-mantova-transizione', '1866-11-20']);
+    expect(at('Porto Viro', 1850)).toEqual(['lombardo-veneto-veneto-1816-1866', '1866-11-20']);
+    // A comune that was Italian from the start gets no date from a neighbour.
+    expect(at('Brugherio', 1870)[1] ?? null).toBeNull();
     store.close();
   });
 });

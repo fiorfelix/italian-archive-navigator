@@ -34,6 +34,33 @@ const dayBefore = (iso: string) => {
   return d.toISOString().slice(0, 10);
 };
 
+/**
+ * The annexation date of a comune that has none of its own because it was created later from
+ * other comuni (Ledro in 2010, Vittorio in 1867): the date of the comuni it was created from.
+ * Follows creations and renumberings only, not absorptions, so a comune that was always
+ * Italian and later absorbed an annexed neighbour is not given that neighbour's date.
+ */
+function inheritedAnnexation(store: Store, lin: Lineage): string | null {
+  const queue = [...new Set(lin.events.map((e) => e.code))];
+  const seen = new Set(queue);
+  const add = (c: string | null) => {
+    if (c && !seen.has(c)) {
+      seen.add(c);
+      queue.push(c);
+    }
+  };
+  for (let i = 0; i < queue.length && i < 40; i++) {
+    const code = queue[i]!;
+    const own = store.eventsOf([code]);
+    const an = own.find((e) => e.report === 100 && e.type === 'AN');
+    if (an) return an.event_date;
+    for (const e of own) if (e.report === 100 && e.type === 'CS') add(e.rel_code);
+    // A renumbering (change of province) records the old code as the subject.
+    for (const e of store.eventsRelatedTo([code])) if (e.type === 'AP') add(e.code);
+  }
+  return null;
+}
+
 /** Where the comune with today's code `istatCode` stood in year `y`. */
 export function placeAt(store: Store, istatCode: string, y: number): PlaceAt {
   return placeOfLineage(store, lineageAt(store, istatCode, TODAY), istatCode, y, 0);
@@ -54,15 +81,25 @@ function placeOfLineage(
 
   // Before a comune was created, its territory belonged to the comune it came from: follow
   // that comune's own history as it stood the day before (not its successor today).
-  if (created && y < year(created.event_date) && created.rel_code && depth < 10) {
-    const parent = lineageAt(store, created.rel_code, dayBefore(created.event_date));
+  // A comune created by merging several (Ledro, 2010) names no single parent: take one of the
+  // comuni that gave it territory that day. They share the history that matters here (the
+  // date the area joined Italy and its province then).
+  const parentCode =
+    created && y < year(created.event_date)
+      ? (created.rel_code ??
+        store
+          .eventsRelatedTo([created.code])
+          .find((e) => e.event_date === created.event_date && e.code !== created.code)?.code)
+      : undefined;
+  if (created && parentCode && depth < 10) {
+    const parent = lineageAt(store, parentCode, dayBefore(created.event_date));
     const p = placeOfLineage(store, parent, istatCodeToday, y, depth + 1);
     return {
       ...p,
       via_parent: p.via_parent ?? {
         name: created.name,
         created: created.event_date,
-        parent_name: created.rel_name,
+        parent_name: created.rel_name ?? (typeof p.name_at === 'string' ? p.name_at : null),
       },
     };
   }
@@ -74,6 +111,6 @@ function placeOfLineage(
     province_at:
       typeof status.province === 'string' ? status.province : (today?.province_abbr ?? null),
     first_province: firstProvince(lin.events, today?.province_abbr ?? null),
-    joined_italy: annexed ? annexed.event_date : null,
+    joined_italy: annexed ? annexed.event_date : created ? inheritedAnnexation(store, lin) : null,
   };
 }
