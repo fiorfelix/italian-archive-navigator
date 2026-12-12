@@ -47,7 +47,7 @@ export function buildMcpServer(
   registerResolveComuneHistory(server, getStore);
   registerFindArchiveContact(server, getStore);
   registerWhichRecordsExist(server, getStore, getRules, getSeries);
-  registerDraftRequestLetter(server, getStore);
+  registerDraftRequestLetter(server, getStore, getRules);
   registerCiteSource(server);
   registerRegisterGuide(server, getStore, getRules, getGuide, getSeries);
   registerMatchSurnames(server);

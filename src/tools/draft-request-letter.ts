@@ -2,6 +2,8 @@ import { FUTURE_YEAR, notInFuture } from './year.js';
 import type { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import { TEMPLATES_DIR } from '../config.js';
+import { whichRecordsExist } from '../resolve/records.js';
+import type { Rule } from '../rules/schema.js';
 import { draftRequestLetter, MILITARY_ADDRESSEES, REQUEST_TYPES } from '../letters/draft.js';
 import { instrument } from '../log.js';
 import { toolError, type StoreProvider } from './common.js';
@@ -113,7 +115,14 @@ export const letterInput = z.strictObject({
     .describe('The person sending the letter. Used only to fill in the letter; never stored.'),
 });
 
-export function registerDraftRequestLetter(server: McpServer, getStore: StoreProvider): void {
+/** Regimes in which the acts were kept by the parish, so a State Archive may hold little. */
+const PARISH_REGIMES = new Set(['parish_only', 'parish_civil', 'foreign_parish']);
+
+export function registerDraftRequestLetter(
+  server: McpServer,
+  getStore: StoreProvider,
+  getRules: () => Rule[] = () => [],
+): void {
   server.registerTool(
     'draft_request_letter',
     {
@@ -152,6 +161,30 @@ export function registerDraftRequestLetter(server: McpServer, getStore: StorePro
             },
             TEMPLATES_DIR,
           );
+          const type = args.event?.type;
+          const year =
+            args.event?.year ?? (Number(String(args.event?.date ?? '').slice(0, 4)) || undefined);
+          if (
+            args.request_type === 'archivio_di_stato_riproduzione' &&
+            year &&
+            (type === 'birth' || type === 'marriage' || type === 'death')
+          ) {
+            try {
+              const rec = whichRecordsExist(getStore(), getRules(), {
+                comune: args.comune,
+                province: args.province,
+                year,
+                event: type,
+              });
+              if (rec.regime && PARISH_REGIMES.has(rec.regime.code)) {
+                result.notes.push(
+                  `In ${year} the acts for this place were kept by the parish (${rec.regime.en.toLowerCase()}), so the State Archive may hold only a second copy, or nothing, for that year. which_records_exist lists who holds them; a letter to the parish (request_type parrocchia_ricerca) may be the better first step.`,
+                );
+              }
+            } catch {
+              // The letter stands on its own; the place was already resolved for it.
+            }
+          }
           return {
             content: [{ type: 'text' as const, text: JSON.stringify(result) }],
             structuredContent: result,

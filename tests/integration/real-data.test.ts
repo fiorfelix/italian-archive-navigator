@@ -161,4 +161,13 @@ describe.skipIf(!existsSync(DB_PATH))('real database smoke test', () => {
     expect(rule('Voghera', 1850)).toBe('pavia-parrocchiale-1816-1865');
     store.close();
   });
+  it('says so when the province given to the history tool does not fit', () => {
+    const store = new SqliteStore(DB_PATH);
+    const wrong = resolveComuneHistory(store, { name: 'Roma', province: 'Milano' });
+    expect(wrong.confidence_note).toMatch(/No place called "Roma" in province "Milano"/);
+    expect(resolveComuneHistory(store, { name: 'Roma', province: 'RM' }).confidence_note).toBe(
+      'Single match.',
+    );
+    store.close();
+  });
 });

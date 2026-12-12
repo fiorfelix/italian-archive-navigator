@@ -614,6 +614,9 @@ function resolveWith(store: Store, input: ResolveInput, allHits: NameHit[], qual
         ? `Ambiguous: "${input.name}" matches places in ${targets.size} different comuni today. Give the province to narrow it down.`
         : 'Single match.';
   }
+  if (input.province && notes.some((n) => n.startsWith('No match in province'))) {
+    confidence = `No place called "${input.name}" in province "${input.province}"; the matches shown are in other provinces. Confirm the place or the province.`;
+  }
 
   if (input.year !== undefined && input.year < 1861) {
     notes.push(

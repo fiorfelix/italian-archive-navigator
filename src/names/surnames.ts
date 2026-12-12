@@ -10,7 +10,13 @@ import { editDistance, normalizeName, variantKey } from '../data/normalize.js';
 export interface SurnameMatch {
   surname: string;
   score: number;
-  reason: 'exact' | 'spelling_variant' | 'different_ending' | 'possible_misreading' | 'similar';
+  reason:
+    | 'exact'
+    | 'spelling_variant'
+    | 'different_ending'
+    | 'particle'
+    | 'possible_misreading'
+    | 'similar';
   explanation: string;
 }
 
@@ -34,10 +40,18 @@ function misreadingKey(s: string): string {
     .replace(/([a-z])\1+/g, '$1');
 }
 
+/** Drops a leading particle: De Rossi and Rossi, Lo Bianco and Bianco compare equal. */
+function withoutParticle(s: string): string {
+  const rest = s.replace(/^(de|di|del|della|dello|dei|degli|dal|dalla|d|lo|la|li|le)\s+/, '');
+  return rest.length >= 3 ? rest : s;
+}
+
 const EXPLANATION: Record<SurnameMatch['reason'], string> = {
   exact: 'Same surname.',
   spelling_variant: 'Same surname with an old spelling (doubled or single letters, j for i).',
   different_ending: 'Same surname with a different ending (-i, -e, -o, -a), common in old records.',
+  particle:
+    'Same surname with or without a particle (De, Di, Del, Della, Lo, La, Li): often written both ways, but sometimes a different family.',
   possible_misreading:
     'Letters that look alike in old handwriting (u/n, c/e, rn/m, f/s, a/o): check the image.',
   similar: 'Similar spelling: possibly the same surname, possibly not. Check the image.',
@@ -58,6 +72,13 @@ export function matchSurname(candidate: string, target: string): SurnameMatch | 
   if (variantKey(c) === variantKey(t)) return result(0.95, 'spelling_variant');
   if (endingKey(c) === endingKey(t) && endingKey(t).length >= 3) {
     return result(0.9, 'different_ending');
+  }
+  if (
+    withoutParticle(c) !== c || withoutParticle(t) !== t
+      ? endingKey(withoutParticle(c)) === endingKey(withoutParticle(t))
+      : false
+  ) {
+    return result(0.8, 'particle');
   }
   if (misreadingKey(c) === misreadingKey(t) && misreadingKey(t).length >= 3) {
     return result(0.8, 'possible_misreading');
